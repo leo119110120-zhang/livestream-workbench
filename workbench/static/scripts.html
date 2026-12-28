@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090710">
+  <title>直播话术 · 直播运营工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/scripts.css">
+  <link rel="stylesheet" href="/seaside.css">
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/night-pages.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/shell.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/scripts.js" defer></script>
+</head>
+<body class="page-scripts">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.4-.7L4 21l1.3-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 11.5h8M8 15h5"/></symbol>
+    <symbol id="i-draft" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/today" aria-label="直播工作台 · 返回今日工作台">
+        <img src="/mark.svg" width="40" height="40" alt="">
+        <strong>直播工作台</strong><span>开源版</span>
+      </a>
+      <nav class="workbench-nav" aria-label="工作台功能">
+        <a href="/today"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#house"/></svg>今日工作台</a><a href="/dashboard"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-column-big"/></svg>直播看板</a><a href="/"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#clipboard-pen-line"/></svg>直播登记</a><a href="/schedule"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#calendar-days"/></svg>直播排班</a><a href="/scripts" aria-current="page"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#messages-square"/></svg>直播话术</a><a href="/graphics"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#image"/></svg>封面贴片</a><a href="/review"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-spline"/></svg>直播复盘</a><a href="/knowledge"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#book-open"/></svg>业务知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-heading"><h1>直播话术</h1><a class="link scripts-policy" href="/knowledge" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/shore-icons.svg#book-open"/></svg>查看今日业务口径<svg aria-hidden="true"><use href="/shore-icons.svg#arrow-up-right"/></svg></a></div>
+    <p class="notice error scripts-error" id="scripts-error" role="alert" tabindex="-1" hidden></p>
+
+    <div class="scripts-workspace">
+      <section class="card scripts-composer" aria-labelledby="scripts-composer-title">
+        <div class="card-title">
+          <h2 id="scripts-composer-title"><svg aria-hidden="true"><use href="/shore-icons.svg#sparkles"/></svg>话术要求</h2>
+        </div>
+        <form id="scripts-generate-form" class="scripts-form">
+          <fieldset id="scripts-generate-fields" class="scripts-inputs">
+            <div class="scripts-options">
+              <label class="field" for="scripts-format">
+                <span>话术类型</span>
+                <select id="scripts-format">
+                  <option value="opening">开场</option>
+                  <option value="product">卖点讲解</option>
+                  <option value="objection">异议回应</option>
+                  <option value="loop">循环话术</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </label>
+              <label class="field" for="scripts-duration">
+                <span>参考时长</span>
+                <select id="scripts-duration">
+                  <option value="30">30 秒</option>
+                  <option value="60" selected>1 分钟</option>
+                  <option value="180">3 分钟</option>
+                  <option value="300">5 分钟</option>
+                </select>
+              </label>
+            </div>
+            <label class="field" for="scripts-brief">
+              <span>本场要求</span>
+              <textarea id="scripts-brief" rows="4" maxlength="1200" placeholder="例如，写一段 3 分钟的循环话术，重点讲产品功能和使用场景。" aria-describedby="scripts-detected" required></textarea>
+            </label>
+            <p class="scripts-hint" id="scripts-detected" role="status"></p>
+          </fieldset>
+          <p id="scripts-availability" class="scripts-hint" role="status">正在检查智能助手…</p>
+          <div class="scripts-actions">
+            <button class="primary" id="scripts-generate" type="submit" disabled>生成话术</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card scripts-editor" aria-labelledby="scripts-editor-title">
+        <div class="card-title">
+          <h2 id="scripts-editor-title"><svg aria-hidden="true"><use href="#i-draft"/></svg>话术草稿</h2>
+          <span id="scripts-draft-state" class="badge" hidden></span>
+        </div>
+        <form id="scripts-edit-form" class="scripts-form">
+          <div class="scripts-empty">
+            <svg viewBox="0 0 120 92" aria-hidden="true">
+              <rect x="24" y="17" width="53" height="65" rx="7" transform="rotate(-10 50 50)" fill="#e9f3f6" stroke="#c5dfe7"/>
+              <rect x="36" y="10" width="53" height="68" rx="7" fill="white" stroke="#82adbb"/>
+              <path d="M48 25h16m-16 10h29M48 43h24m-24 8h17m-17 8h13" stroke="#a2c2cc"/>
+              <path d="M77 49h17a8 8 0 0 1 8 8v9a8 8 0 0 1-8 8h-8l-9 6v-6a8 8 0 0 1-8-8v-9a8 8 0 0 1 8-8Z" fill="var(--ocean)" stroke="none"/>
+              <path d="M78 59h15m-15 6h9" stroke="white"/>
+            </svg>
+            <strong>在这里编辑话术</strong>
+            <p>填写本场要求生成草稿，或打开本机话术。</p>
+          </div>
+          <fieldset id="scripts-edit-fields" class="scripts-inputs" disabled>
+            <label class="field" for="scripts-title">
+              <span>标题</span>
+              <input type="text" id="scripts-title" maxlength="72" required>
+            </label>
+            <label class="field" for="scripts-text">
+              <span>正文</span>
+              <textarea id="scripts-text" rows="13" maxlength="10000" placeholder="生成话术或从本机打开后，可在这里编辑。" required></textarea>
+            </label>
+          </fieldset>
+          <div class="scripts-actions">
+            <p id="scripts-status" class="scripts-hint" role="status"></p>
+            <button class="soft" type="button" id="scripts-copy" disabled><svg aria-hidden="true"><use href="#i-copy"/></svg>复制正文</button>
+            <button class="primary" id="scripts-save" type="submit" disabled>保存话术</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card scripts-library" aria-labelledby="scripts-library-title">
+        <div class="card-title">
+          <h2 id="scripts-library-title"><svg aria-hidden="true"><use href="#i-folder"/></svg>本机话术</h2>
+          <button class="link" id="scripts-reload" type="button" hidden>重新读取</button>
+        </div>
+        <p id="scripts-list-state" class="scripts-hint" role="status">正在读取话术…</p>
+        <ul id="scripts-list" class="scripts-list" aria-label="已保存的话术"></ul>
+      </section>
+    </div>
+
+    <footer><span>直播工作台 · 开源版</span><span>话术保存在本机 Markdown 文件中。</span></footer>
+  </main>
+
+  <dialog class="scripts-replace" id="scripts-replace" aria-labelledby="scripts-replace-title" aria-describedby="scripts-replace-message">
+    <div class="dialog-head"><h2 id="scripts-replace-title">当前话术尚未保存</h2></div>
+    <div class="dialog-body"><p id="scripts-replace-message"></p></div>
+    <div class="dialog-actions">
+      <button class="soft" id="scripts-replace-cancel" type="button" autofocus>继续编辑</button>
+      <button class="primary" id="scripts-replace-confirm" type="button">继续</button>
+    </div>
+  </dialog>
+  <noscript>请启用 JavaScript 后重新打开本地工作台。</noscript>
+</body>
+</html>

@@ -1,0 +1,228 @@
+/* 业务组件的深色状态。表单、面板与导航的公共样式由全局主题定义。 */
+@media screen {
+body:not(.page-today) {
+  --well: #09071659;
+  --inset-line: #d5c7fe38;
+  --tint: #d9caff0e;
+  --warning-wash: #ffb2471a;
+  --alert-wash: #ff777b1c;
+  --success-wash: #69e7b61c;
+  --success-ink: #91ebc9;
+  --sample-blue: #82d5ff;
+}
+.page-index .drop kbd, #graphics-file-tip kbd {
+  color: var(--text); background: var(--glass); border-color: var(--inset-line);
+}
+.board #as-of, .page-index .page-title time {
+  background: #0b051e70;
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 26px;
+  backdrop-filter: blur(9px);
+}
+.board #as-of:empty { display: none }
+
+/* 看板图表。缺报用短线，部分上报用琥珀色点。 */
+.board { --accent-orange: #ffbf88; --wash: var(--glass) }
+.board select { background-color: var(--well) }
+.board .segments, #recent, .report-tabs, #graphics-kinds .graphics-kinds {
+  background-color: var(--well);
+  border-radius: 32px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.board .segments button, #recent button, .report-tabs button, #graphics-kinds .graphics-choice > span { border-radius: 32px }
+#recent button:hover, .board .segments button:hover { background: var(--glass) }
+#recent button[aria-pressed=true], .board .segments button[aria-pressed=true],
+.report-tabs [aria-pressed=true], #graphics-kinds input:checked + span {
+  color: var(--ink);
+  background: #ad7bff38;
+  box-shadow: inset 0 0 0 1px #d4bcff42;
+}
+.trend-grid { border-top-color: var(--line) }
+.trend-point i { background: var(--paper) }
+.trend-point[aria-pressed=true] i, .trend-point.partial i {
+  border-color: var(--paper);
+  box-shadow: 0 0 0 3px color-mix(in srgb,currentColor 22%,transparent), 0 0 12px currentColor;
+}
+.trend-point.missing i { background: #89859d }
+.trend-picker button:enabled:hover { background: var(--mist) }
+.trend-picker button:disabled { color: #858198 }
+.chart.hours { --tone: var(--sample-blue) }
+.chart.accounts { --tone: var(--success-ink) }
+.chart.calls, .chart.valid { --tone: var(--accent-orange) }
+.track, .schedule-progress { background: #dfd7ff1a }
+.rank[aria-pressed=true] { box-shadow: inset 0 0 0 1px #d6b4ff66 }
+.ranks, .schedule-chat-log { scrollbar-color: #c5a6fc61 transparent }
+.records th, .records tr:hover td { background: var(--tint) }
+
+/* 排班日历和工时。保留四名主播各自的识别色，浅色文字在暗玻璃上显示。 */
+.schedule-stepper, .schedule-source, .k-bar, .page-index .connection.ready {
+  background: var(--glass);
+  border-color: var(--line);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+}
+.schedule-stepper { border-radius: 30px }
+.schedule-host:nth-child(4n+1), .schedule-event-0 { --host-color: #bba0ff; --host-fill: #b594ff20; --host-ink: #e0ceff }
+.schedule-host:nth-child(4n+2), .schedule-event-1 { --host-color: #62dabf; --host-fill: #5addb81c; --host-ink: #a4f3de }
+.schedule-host:nth-child(4n+3), .schedule-event-2 { --host-color: #ffb484; --host-fill: #ffa2681c; --host-ink: #ffd4ab }
+.schedule-host:nth-child(4n+4), .schedule-event-3 { --host-color: #81b6ff; --host-fill: #81b6ff1e; --host-ink: #bfdcff }
+.schedule-legend span:nth-child(2)::before { background: #bba0ff66 }
+.schedule-legend span:last-child::before { background: #dfd7ff26 }
+.schedule-host .schedule-progress-planned { background-color: color-mix(in srgb,var(--host-color) 36%,transparent) }
+.schedule-calendar-weekdays { background: var(--well) }
+.schedule-calendar-day:nth-child(7n), .schedule-calendar-day:nth-child(7n - 1) { background: #ffffff06 }
+.schedule-calendar-day.is-outside { background: #0704133d }
+.schedule-calendar-day.is-changed { background: var(--warning-wash) }
+.schedule-calendar-day:not(.is-outside):hover { background: var(--glass) }
+.schedule-calendar-day.is-selected { background: var(--mist); box-shadow: inset 0 0 0 1.5px #d1b2ffbf }
+.schedule-day-select[aria-current=date], .page-index .steps .active b {
+  background: var(--ocean);
+  color: #211136;
+  font-weight: 650;
+}
+.is-changed .schedule-day-select::after { background: var(--amber) }
+.schedule-event[data-state=upcoming] { background: var(--well); border-color: var(--line); border-left-color: var(--host-color) }
+.schedule-event:is([data-state=pending_actual],[data-state=refresh_needed],[data-state=needs_check]) .schedule-event-state,
+.schedule-event:has(.schedule-event-check) .schedule-event-state, .schedule-event-check {
+  color: #ffdc9b;
+  background: #4b341e;
+}
+.schedule-agenda-row:hover, .schedule-reconcile-list > .schedule-reconcile-empty,
+#schedule-shift-dialog .schedule-session-metrics, .schedule-chat-turn { background: var(--tint) }
+.schedule-state { color: var(--text); background: var(--glass) }
+.schedule-state[data-state=matched], .page-index .badge.ready, .page-index .connection.ready > svg,
+.page-index .steps .past b, .page-index .success .check-mark { color: var(--success-ink); background: var(--success-wash) }
+.schedule-state:is([data-state=needs_check],[data-state=pending_actual],[data-state=refresh_needed],[data-state=ambiguous],[data-state=outside_time]),
+.schedule-chat-changes, .page-index .review-attention, .page-index .connection:not(.ready),
+.page-index #matches, #k-display .k-effect, #k-alerts, #lead-new, #review-coverage.limited:not(:empty), .scope-warning {
+  color: var(--amber);
+  background: var(--warning-wash);
+  border-color: #ffbd6045;
+}
+.schedule-changed-date { background: var(--well); border-color: #ffbd6045 }
+.schedule-changed-date:hover { background: var(--warning-wash) }
+.schedule-actual { background: var(--tint); border-color: var(--line) }
+.schedule-actual:focus, #schedule-reconcile-title:focus, .schedule-calendar-scroll:focus-visible, .schedule-chat-log:focus-visible { outline-color: var(--ocean) }
+.schedule-mic[aria-pressed=true], #k-progress.bad, #k-state.bad { background: var(--alert-wash); border-color: #ff858551 }
+.page-schedule .schedule-delete-button { background: #a43552; color: white }
+.page-schedule .schedule-delete-button:enabled:hover { background: #bd3757 }
+.page-schedule .schedule-delete-button:disabled { background: #823850; color: #d9bfcc }
+
+/* 直播登记。只有上传提示插画使用滤镜，截图和遮挡画布按原色显示。 */
+.page-index .steps b, .page-index .steps li + li::before { border-color: var(--inset-line) }
+.page-index .steps .past + li::before { border-color: var(--ocean) }
+.page-index .steps b { background-color: var(--glass) }
+.page-index .steps .active b { box-shadow: 0 0 0 4px var(--mist) }
+.page-index .steps .past b { border-color: transparent }
+.page-index .connection:not(.ready) :is(strong,svg,.link) { color: var(--amber) }
+.page-index .connection:not(.ready) > svg { background: var(--warning-wash) }
+.page-index .drop { background: var(--well); border-color: #c6a5ff73; border-radius: 16px }
+.page-index .drop img { filter: hue-rotate(58deg) brightness(.9) saturate(1.2) }
+.page-index .source .drop:is(:hover,.drag) { background: var(--mist); box-shadow: inset 0 0 32px #b16aff0f }
+.page-index .picture, .page-index .zoom-scroll, #k-viewer .dialog-body, .review-screenshot img { background: var(--sky) }
+.page-index .busy { background: #130f21e8 }
+.page-index .spinner { border-color: var(--line); border-top-color: var(--ocean) }
+.page-index #metric-info, .page-index #column-list { color: var(--text); background: var(--tint) }
+.page-index #setup .book, .page-index .tabs span { background: var(--mist) }
+.page-index .item + .item { border-top-color: var(--line) }
+.page-index .empty svg { color: var(--muted) }
+.page-index .review .field:has(input.flagged) > span { color: var(--amber) }
+.page-index .review .field input.flagged, .page-index #field-platform.flagged {
+  background-color: var(--warning-wash); border-color: var(--amber);
+}
+
+/* 各页专用表单的输入、禁用和校验状态。 */
+.page-index #field-platform, .scripts-form textarea, .graphics-controls textarea, .review-form textarea,
+.k-search input, .k-search select, .k-bar input, .k-offer input, .page-knowledge textarea, .schedule-chat-form textarea {
+  color: var(--ink);
+  background: var(--well);
+  border-color: var(--inset-line);
+}
+.scripts-form textarea:enabled:hover, .review-form textarea:enabled:hover { border-color: #cdb4ff80 }
+.page-index .review .field input:is(:disabled,[readonly]), .page-index #field-platform:disabled,
+.scripts-form textarea:disabled, .graphics-controls textarea:disabled, .review-form textarea:disabled,
+.schedule-chat-form textarea[readonly], #chat-form:has(textarea:disabled) {
+  color: var(--muted);
+  background: #d2c7f506;
+  border-color: var(--line);
+}
+body:not(.page-today) .field input:focus, .page-index .config input:focus, body:not(.page-today) select:focus,
+.page-index .review .field input:focus, .page-index #field-platform:focus,
+.k-search input:focus, .k-offer input:focus, .page-knowledge textarea:focus, .k-bar input:focus,
+.schedule-chat-form textarea:focus, .review-form textarea:focus, #chat-form:focus-within {
+  border-color: var(--ocean); box-shadow: 0 0 0 3px var(--mist); background-color: var(--well);
+}
+
+/* 话术、知识库、创意素材。占位插图与实际素材独立着色。 */
+#scripts-list-state, .k-effect, .k-version[aria-current=true], #k-fields details, .k-prices,
+#k-result .k-pricelist, #k-result .k-amounts>div, .k-shot,
+.graphics-chat-log, .graphics-turn-body, #graphics-reference-thumb { background: var(--tint) }
+.k-line { background: transparent }
+.k-effect, #k-privacy { color: var(--muted) }
+.k-amounts>div, #k-result, #k-import.k-over, .k-line:enabled:hover, .k-version:enabled:hover,
+.scripts-list button:enabled:hover, .graphics-open-item:hover, .graphics-open-item[aria-pressed=true],
+.graphics-list > li:has(.graphics-open-item[aria-pressed=true]) { background: var(--mist) }
+#k-result { border-color: var(--inset-line) }
+#k-fields #k-edit, .k-shot-open { background: var(--well) }
+#k-import.k-over { outline-color: var(--ocean) }
+.k-shot-open:hover { box-shadow: 0 0 0 1px var(--ocean) }
+.graphics-choice > span, .graphics-file-picker { background: var(--well); border-color: var(--inset-line) }
+.graphics-choice input:enabled:hover + span { border-color: #cdb4ff80 }
+.graphics-choice input:checked + span { background: var(--mist); border-color: var(--ocean) }
+#graphics-engines .graphics-choice > span::before { background: var(--well); border-color: #b8b3d0aa }
+#graphics-engines input:checked + span::before { background: var(--ocean); box-shadow: inset 0 0 0 3px #33274a }
+.graphics-turn.is-user .graphics-turn-body { border-color: var(--inset-line) }
+.graphics-composer.is-dragging-file .graphics-file-picker::after { background: #362450; color: var(--ink) }
+.graphics-file-picker label, .k-file, .source-action, .file-pick { background: var(--glass); border-color: var(--inset-line) }
+.graphics-file-picker input:enabled + label:hover, .graphics-download:hover { background: var(--mist); border-color: var(--ocean) }
+.graphics-choice input:focus-visible + span, .graphics-file-picker input:focus-visible + label,
+.graphics-chat-log:focus-visible, .graphics-stage:focus-visible, .graphics-grip:focus-visible { outline-color: var(--ocean) }
+.graphics-grip { color: #ada6bf }
+.graphics-stage { background: #0d0b14; border-radius: 16px }
+.graphics-stage:has(#graphics-placeholder:not([hidden])) {
+  background: radial-gradient(circle,#dad0ff26 .8px,transparent 1px) 0 0 / 16px 16px, var(--well);
+}
+.graphics-stage[data-kind=overlay] {
+  background-color: #2a2836;
+  background-image: conic-gradient(#393847 25%, transparent 0 50%, #393847 0 75%, transparent 0);
+}
+:is(.scripts-empty,.graphics-placeholder,#preview-empty) svg { filter: drop-shadow(0 4px 16px #ad7bff38) }
+:is(.scripts-empty,.graphics-placeholder,#preview-empty) rect:first-child { fill: #68558d; stroke: #967dc1 }
+:is(.scripts-empty,.graphics-placeholder,#preview-empty) rect:nth-child(2) { fill: #362b4e; stroke: #ccafff }
+.scripts-empty path:first-of-type, #preview-empty path:first-of-type { stroke: #af95dd }
+.scripts-empty path:last-child { stroke: #362b4e }
+.graphics-placeholder rect:nth-child(3) { fill: #8265b1 }
+.graphics-placeholder path { fill: #d1bcfc }
+#preview-empty path[stroke="none"], #preview-empty circle:not(:last-child) { fill: #967fc7 }
+
+/* 复盘、线索匹配、图表和试播报告。 */
+.review-list button, .review-sources, .export-item, .sample-values, .preview-section .sample-values, #lead-preview,
+#names-accounts, #lead-dialog #lead-explain, #review-metrics, #review-coverage:not(:empty), #preview-metrics,
+#chat-log p, .call-chart, .call-picked, #trial-check { background: var(--tint) }
+#lead-open, #coach-image, .export-item, .coach-jumps button, #trial-check, #chat-form { border-color: var(--inset-line) }
+#coach-image:enabled:hover, .review-list button:enabled:hover, .review-list button[aria-current=true],
+.coach-jumps button:is(:hover,:focus-visible), .export-item.selected, .lead-options label:has(:checked) {
+  background: var(--mist); border-color: var(--ocean);
+}
+.source-entry:not(:has(> details[hidden])) + :is(.source-entry,.source-section), .export-item .metric,
+.detail-table td, .detail-table th, #preview-metrics div+div, .moment-links .moment-label, .moment + .moment,
+.band-table th, .band-table td, .call-bars { border-color: var(--line) }
+.source-section > summary::after, .moment-label::after { border-color: var(--muted) }
+.export-item .different, #export-panel .limited, .band-missing { color: var(--amber) }
+.sample-chart svg text { fill: var(--muted) }
+.sample-legend span::before { border-color: var(--ocean) }
+.sample-legend .sample-1::before { border-color: var(--amber) }
+.sample-legend .sample-2::before { border-color: var(--sample-blue) }
+.detail-table th, .band-table th, .coach-jumps { background: var(--paper) }
+.preview-section .sample-values small, .moment .moment-other, .coach-line[data-label="当时数据"],
+.coach-line[data-label="你当时"], .teaching-line[data-label="数据变化"] { color: var(--muted) }
+#report-view blockquote, #report-view .moment blockquote, #report-view .coach-step blockquote {
+  background: var(--tint); color: var(--text); border-color: #c9acf575;
+}
+#report-view blockquote.teaching-quote, #report-view .coach-step blockquote.teaching-quote,
+.moment-label:hover, .moment[open] .moment-label, .band-active { background: var(--mist) }
+.call-legend span:first-child::before, .call-bars button span { background: var(--sample-blue) }
+.call-bars button:hover, .call-bars button[aria-pressed=true] { background: var(--mist) }
+.call-bars button:focus-visible, .call-bars button[aria-pressed=true], .moment-label:focus-visible { outline-color: var(--ocean) }
+}

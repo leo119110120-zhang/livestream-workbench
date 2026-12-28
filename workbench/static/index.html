@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090710">
+  <title>直播数据登记 · 直播运营工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/seaside.css">
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/night-pages.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/shell.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body class="page-index">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.4"/><path d="m4 18 5-5 3 3 4-5 5 5"/></symbol>
+    <symbol id="i-fields" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="M9 11h6m-6 5h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M2 12h20M8 8h8m-8 8h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5z"/><path d="m8.5 11.5 2.4 2.4 4.6-5"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10m6-10v10M3 15h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13 6 5h12l3 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 13h5l2 3h4l2-3h5"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/today" aria-label="直播工作台 · 返回今日工作台">
+        <img src="/mark.svg" width="40" height="40" alt="">
+        <strong>直播工作台</strong><span>开源版</span>
+      </a>
+      <nav class="workbench-nav" aria-label="工作台功能">
+        <a href="/today"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#house"/></svg>今日工作台</a><a href="/dashboard"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-column-big"/></svg>直播看板</a><a href="/" aria-current="page"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#clipboard-pen-line"/></svg>直播登记</a><a href="/schedule"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#calendar-days"/></svg>直播排班</a><a href="/scripts"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#messages-square"/></svg>直播话术</a><a href="/graphics"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#image"/></svg>封面贴片</a><a href="/review"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-spline"/></svg>直播复盘</a><a href="/knowledge"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#book-open"/></svg>业务知识库</a>
+      </nav>
+      <div class="tools">
+        <span class="cli"><i class="dot"></i><span id="cli-status">检查智能助手</span></span>
+        <button class="soft" id="settings"><svg><use href="#i-settings"/></svg>飞书设置</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-heading">
+      <div class="page-title">
+        <h1>直播数据登记</h1>
+        <time><svg><use href="#i-calendar"/></svg><span id="today"></span></time>
+      </div>
+      <ol class="steps" aria-label="登记进度">
+        <li class="active" aria-current="step"><b>1</b>导入截图</li>
+        <li><b>2</b>核对数据</li>
+        <li><b>3</b>登记完成</li>
+      </ol>
+    </div>
+
+    <div class="connection" id="connection">
+      <svg aria-hidden="true"><use href="#i-sheet"/></svg>
+      <div><strong id="connection-name">飞书原表未连接</strong><span id="connection-hint">可以先识别截图、暂存草稿。连接后才能写入原表。</span></div>
+      <button class="link" id="connect"><span>连接飞书</span><svg><use href="#i-arrow"/></svg></button>
+    </div>
+    <div id="fatal" class="notice error" role="alert" hidden></div>
+
+    <div class="workspace" id="workspace">
+      <section class="card source">
+        <div class="card-title">
+          <h2><svg><use href="#i-picture"/></svg>场次截图</h2>
+          <div class="actions">
+            <button class="link" id="example">查看示例</button>
+            <button class="link" id="enlarge" hidden><svg><use href="#i-zoom"/></svg>放大</button>
+            <button class="link" id="change" hidden>换一张</button>
+          </div>
+        </div>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="drop" id="drop" aria-describedby="privacy">
+          <img src="/coast.svg" width="246" height="134" alt="">
+          <strong>拖入一张下播截图</strong>
+          <span class="paste">或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 直接粘贴</span>
+          <span class="primary choose"><svg><use href="#i-upload"/></svg>选择截图</span>
+          <span class="formats">视频号、抖音、快手 · 单张不超过 12 MB</span>
+        </button>
+        <div class="picture" id="picture" hidden>
+          <canvas id="canvas" aria-label="单场截图预览，可在识别前拖动遮挡隐私"></canvas>
+          <div class="busy" id="scanning" hidden>
+            <span class="spinner"></span>
+            <strong>智能助手正在识别本场数据</strong><span>识别完成后，请对照原图核实。</span>
+          </div>
+        </div>
+        <div class="mask" id="mask" hidden>
+          <div><span>在图片上拖框，遮住姓名和联系方式。</span><button class="link" id="undo">撤销遮挡</button></div>
+          <button class="primary" id="scan"><svg><use href="#i-scan"/></svg>已核对隐私，开始识别</button>
+        </div>
+        <div class="privacy" id="privacy">
+          <svg aria-hidden="true"><use href="#i-shield"/></svg><span>识别前可遮挡客户信息。确认后，智能助手会读取截图，本机留存一份供复盘。</span>
+        </div>
+        <label class="check quick" id="quick-label">
+          <input type="checkbox" id="quick">本页后续截图均已脱敏，导入即识别
+        </label>
+        <div id="source-info" class="notice" hidden></div>
+        <div id="metric-info" class="notice" hidden></div>
+        <div id="source-error" class="notice error" role="alert" hidden></div>
+      </section>
+
+      <section class="card review" aria-label="核对数据">
+        <div class="card-title">
+          <h2><svg><use href="#i-fields"/></svg>核对数据</h2>
+          <div class="actions platform-actions">
+            <select id="field-platform" aria-label="直播平台" required disabled>
+              <option value="">识别平台</option>
+            </select>
+            <span id="stage" class="badge" role="status">等待识别</span>
+          </div>
+        </div>
+        <datalist id="host-list"></datalist>
+        <datalist id="account-list"></datalist>
+        <button class="review-attention" id="review-attention" type="button" hidden>
+          <svg aria-hidden="true"><use href="#i-scan"/></svg>
+          <span id="review-attention-label"></span>
+          <span class="review-jump">定位<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </button>
+        <fieldset id="fields" disabled>
+          <div class="grid" id="main-fields"></div>
+          <div class="metric-heading">
+            <h3>直播指标</h3><span>截图中没有的指标可留空</span>
+          </div>
+          <div class="grid" id="core-metrics"></div>
+          <div class="grid" id="detected-fields" hidden></div>
+          <details class="more" id="more">
+            <summary><span>更多指标</span><small id="more-count">互动、观看、预约、毛线索</small><svg><use href="#i-down"/></svg></summary>
+            <div class="grid" id="extra-fields"></div>
+            <p>没有显示的数值留空。毛线索只记总数，不判断有效或无效。</p>
+          </details>
+        </fieldset>
+        <div id="feedback" aria-live="polite">
+          <div id="matches" hidden></div>
+          <p id="message" class="notice" hidden></p>
+          <button class="link" id="skip-metrics" hidden>本场跳过未匹配指标，重新查重<svg><use href="#i-arrow"/></svg></button>
+          <p id="excluded" class="notice warn" hidden></p>
+          <label class="check" id="distinct-label" hidden>
+            <input type="checkbox" id="distinct">我核对过，这是另一场直播
+          </label>
+        </div>
+        <div class="submit-bar" id="submit-bar">
+          <button id="discard" class="link danger" hidden>删除草稿</button>
+          <span class="required-hint" id="required"><em>*</em> 必填项</span>
+          <div class="actions">
+            <button class="soft" id="save" disabled>保存草稿</button>
+            <button class="primary" id="submit" disabled><span>确认写入飞书</span><svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="submit-bar" id="pending-bar" hidden>
+          <button class="link" id="back">返回登记</button>
+          <button class="primary" id="reconcile">重新核实原表（只读）</button>
+        </div>
+      </section>
+    </div>
+    <section class="card success" id="success" hidden>
+      <div class="check-mark"><svg><use href="#i-tick"/></svg></div>
+      <h2 id="success-title">登记完成</h2>
+      <p id="receipt"></p>
+      <div class="actions">
+        <a class="soft" id="review-session-link">复盘这场<svg aria-hidden="true"><use href="/shore-icons.svg#arrow-up-right"/></svg></a>
+        <button class="primary" id="next">登记下一场<svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section class="card queue" id="queue" aria-label="本机暂存和回执">
+      <div class="queue-title">
+        <div class="tabs">
+          <button id="draft-tab" aria-pressed="true"><svg aria-hidden="true"><use href="#i-inbox"/></svg>待处理<span id="draft-count">0</span></button>
+          <button id="receipt-tab" aria-pressed="false"><svg aria-hidden="true"><use href="/shore-icons.svg#history"/></svg>最近回执</button>
+        </div>
+        <button class="link" id="refresh"><svg><use href="#i-refresh"/></svg>刷新</button>
+      </div>
+      <div class="empty" id="empty">
+        <svg><use href="#i-inbox"/></svg>
+        <span id="empty-text">暂无待处理场次</span>
+      </div>
+      <div id="items"></div>
+    </section>
+    <footer>直播工作台 · 开源版 <span>实播数据以飞书《直播数据登记》原表为准</span></footer>
+  </main>
+
+  <dialog id="setup">
+    <div class="dialog-head">
+      <h2>连接飞书原表</h2>
+      <button aria-label="关闭设置" class="icon-button" id="close-settings"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="book"><svg><use href="#i-sheet"/></svg><div><strong>直播数据登记</strong><p id="book-hint"></p></div></div>
+      <div id="application">
+        <details class="help">
+          <summary>第一次连接，需要准备什么？</summary>
+          <ol>
+            <li>在<a href="https://open.feishu.cn/app" target="_blank" rel="noreferrer">飞书开放平台</a>选用已获授权的企业自建应用，没有时请管理员协助。</li>
+            <li>应用需能读取知识库节点。多维表格需读表及字段、查询、读取和新增记录；普通电子表格需读、编辑。开通后发布生效。</li>
+            <li>将应用加入原表的可编辑协作者，允许读取全部场次。仅开通接口权限还不够。</li>
+            <li>管理登记表的列和选项时，在「应用身份权限」开通「新增字段」和「更新字段」并发布版本。公司线索表保留个人只读授权，不添加文档应用。</li>
+            <li>在应用「凭证与基础信息」中找到下方两项，只在本机填写，不要发到对话或群里。</li>
+          </ol>
+        </details>
+        <label id="url-label" class="config" hidden>飞书知识库原表链接
+          <input type="url" id="url" placeholder="https://…feishu.cn/wiki/…" autocomplete="off">
+        </label>
+        <div id="stored" hidden>
+          <span>已保存本机应用配置</span><button class="link" id="replace">更换应用</button>
+        </div>
+        <div id="credentials">
+          <label class="config">应用 ID（App ID）
+            <input type="text" id="app-id" autocomplete="off" spellcheck="false" placeholder="cli_…">
+          </label>
+          <label class="config">应用密钥（App Secret）
+            <input type="password" id="secret" autocomplete="new-password" placeholder="只在本机粘贴">
+          </label>
+          <p class="privacy"><svg><use href="#i-shield"/></svg>由当前 Windows 账户加密保存，不交给智能助手。</p>
+        </div>
+      </div>
+      <div class="notice error" id="setup-error" role="alert" hidden></div>
+      <div id="mapping" hidden>
+        <label class="config">原表中的数据表
+          <select id="target"></select>
+        </label>
+        <label class="config" id="platform-policy" hidden>原表没有平台列 · 请选择记录方式
+          <select id="platform-mode">
+            <option value="">请选择，不会自动新增列</option>
+            <option value="note">在原表备注前标注【视频号】等，保留手填内容</option>
+            <option value="local">仅在本机区分，不改账号或备注</option>
+          </select>
+          <small>选「仅在本机区分」时，原表里同名账号同一分钟开播仍会停写。</small>
+        </label>
+        <label class="config" id="duration-format">实际直播时长 · 写入格式
+          <select id="precision"></select>
+        </label>
+        <p id="precision-example" class="explain"></p>
+        <p class="explain">只填已对应的列。不创建列，不写有效线索或月汇总，不改其他行。连接验证不会试写数据。</p>
+        <details class="help" open>
+          <summary id="mapping-summary">核对原表字段</summary>
+          <div id="column-list"></div>
+        </details>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button class="soft" id="setup-back">取消</button>
+      <button class="primary" id="load-tables">读取原表</button>
+      <button class="primary" id="bind" hidden>确认表头和格式</button>
+    </div>
+  </dialog>
+
+  <dialog id="zoom" aria-label="查看场次截图">
+    <div class="dialog-head"><h2>场次截图</h2><button class="icon-button" id="close-zoom" aria-label="关闭大图"><svg><use href="#i-x"/></svg></button></div>
+    <div class="zoom-scroll"><img alt="放大的场次截图，点击切换原始尺寸" id="zoom-image"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请启用 JavaScript 后重新打开本地工作台。</noscript>
+</body>
+</html>

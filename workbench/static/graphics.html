@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090710">
+  <title>封面贴片 · 直播运营工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/graphics.css">
+  <link rel="stylesheet" href="/seaside.css">
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/night-pages.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/shell.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/graphics.js" defer></script>
+</head>
+<body class="page-graphics">
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/today" aria-label="直播工作台 · 返回今日工作台">
+        <img src="/mark.svg" width="40" height="40" alt="">
+        <strong>直播工作台</strong><span>开源版</span>
+      </a>
+      <nav class="workbench-nav" aria-label="工作台功能">
+        <a href="/today"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#house"/></svg>今日工作台</a><a href="/dashboard"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-column-big"/></svg>直播看板</a><a href="/"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#clipboard-pen-line"/></svg>直播登记</a><a href="/schedule"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#calendar-days"/></svg>直播排班</a><a href="/scripts"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#messages-square"/></svg>直播话术</a><a href="/graphics" aria-current="page"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#image"/></svg>封面贴片</a><a href="/review"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-spline"/></svg>直播复盘</a><a href="/knowledge"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#book-open"/></svg>业务知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-heading"><h1>封面贴片</h1></div>
+
+    <div class="graphics-workspace">
+      <section class="card graphics-composer" id="graphics-composer" aria-labelledby="graphics-composer-title">
+        <div class="graphics-card-head">
+          <h2 id="graphics-composer-title"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#sparkles"/></svg>素材助手</h2>
+          <button class="link" type="button" id="graphics-reset-chat" disabled>新对话</button>
+        </div>
+        <fieldset class="graphics-group" id="graphics-kinds">
+          <legend>素材类型</legend>
+          <div class="graphics-kinds">
+            <label class="graphics-choice">
+              <input type="radio" id="graphics-kind-cover" name="kind" value="cover" checked>
+              <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 17l6-6 3 3 2-2 3 3"/><circle cx="10" cy="7" r="1"/></svg><strong>直播封面</strong></span>
+            </label>
+            <label class="graphics-choice">
+              <input type="radio" id="graphics-kind-overlay" name="kind" value="overlay">
+              <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5m-18 4 9 5 9-5"/></svg><strong>直播贴片</strong></span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="graphics-group" id="graphics-engines">
+          <legend>生图引擎</legend>
+          <div class="graphics-kinds">
+            <label class="graphics-choice">
+              <input type="radio" id="graphics-engine-codex" name="engine" value="codex" checked>
+              <span><strong>Codex</strong><small>本机 Codex</small></span>
+            </label>
+            <label class="graphics-choice">
+              <input type="radio" id="graphics-engine-gemini" name="engine" value="gemini">
+              <span><strong>Gemini</strong><small>Nano Banana</small></span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="graphics-chat-log" id="graphics-chat-log" role="log" aria-label="素材制作对话" tabindex="0" hidden></div>
+
+        <form id="graphics-form" class="graphics-form">
+          <fieldset id="graphics-controls" class="graphics-controls">
+            <label class="field" for="graphics-message">
+              <span>制作要求</span>
+              <textarea id="graphics-message" rows="7" maxlength="1200" placeholder="描述想做的内容，也可以直接拖入或粘贴参考图。"></textarea>
+            </label>
+            <div class="graphics-file-picker">
+              <input type="file" id="graphics-reference" accept="image/jpeg,image/png,image/webp" aria-describedby="graphics-file-tip graphics-file-name graphics-reference-hint">
+              <label for="graphics-reference"><svg aria-hidden="true"><use href="/shore-icons.svg#image-plus"/></svg>添加参考图</label>
+              <span id="graphics-file-tip">拖入图片，或按 <kbd>Ctrl + V</kbd> 粘贴</span>
+              <img id="graphics-reference-thumb" alt="待发送的参考图" draggable="false" hidden>
+              <span id="graphics-file-name" role="status" hidden>未选图片</span>
+              <button class="link" type="button" id="graphics-clear-reference" aria-label="移除参考图" hidden>移除</button>
+            </div>
+            <p class="graphics-hint" id="graphics-reference-hint">每次可附一张图，点击发送后交给智能助手。同一对话可参考最近两张图。</p>
+          </fieldset>
+
+          <p class="notice error" id="graphics-error" role="alert" hidden></p>
+          <div class="graphics-actions">
+            <p class="graphics-hint" id="graphics-availability" role="status">正在检查智能助手…</p>
+            <button class="primary" type="submit" id="graphics-send" disabled>发送</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="graphics-grip" id="graphics-split" role="separator" tabindex="0" aria-orientation="vertical"
+           aria-label="调整素材助手与预览的宽度" aria-controls="graphics-composer" aria-valuenow="0"
+           title="左右拖动调整两栏宽度，双击恢复。也可用左右方向键。"></div>
+      <section class="card graphics-preview" aria-labelledby="graphics-preview-title">
+        <div class="graphics-card-head">
+          <div class="graphics-preview-heading">
+            <h2 id="graphics-preview-title"><svg aria-hidden="true"><use href="/shore-icons.svg#image"/></svg>素材预览</h2>
+            <button class="link" id="graphics-reset-size" type="button" disabled>恢复大小</button>
+          </div>
+          <div class="graphics-zoom-controls" id="graphics-zoom-controls" role="group" aria-label="预览缩放" hidden>
+            <button class="soft graphics-zoom-step" id="graphics-zoom-out" type="button" aria-label="缩小预览">−</button>
+            <output id="graphics-zoom-level" aria-label="预览倍率">100%</output>
+            <button class="soft graphics-zoom-step" id="graphics-zoom-in" type="button" aria-label="放大预览">+</button>
+            <button class="soft" id="graphics-zoom-fit" type="button">适应窗口</button>
+          </div>
+        </div>
+        <div class="graphics-stage" id="graphics-stage" role="group" tabindex="-1" aria-label="成图预览" aria-description="滚轮缩放，放大后可拖动。键盘可用加号和减号缩放，用方向键移动，按 0 适应窗口。">
+          <div class="graphics-placeholder" id="graphics-placeholder">
+            <svg aria-hidden="true" viewBox="0 0 116 92">
+              <rect x="17" y="14" width="48" height="64" rx="7" transform="rotate(-10 41 46)" fill="#dcecf1" stroke="#abced7"/>
+              <rect x="38" y="21" width="64" height="54" rx="7" fill="white" stroke="#87afbc"/>
+              <rect x="46" y="29" width="48" height="36" rx="3" stroke="none" fill="#ecf5f7"/>
+              <path d="m46 58 15-14 10 9 8-8 15 12v5q0 3-3 3H49q-3 0-3-3Z" fill="#88b9c9" stroke="none"/>
+              <circle cx="82" cy="37" r="5" fill="#e9b46a" stroke="none"/>
+            </svg>
+            <p id="graphics-placeholder-message" role="status">生成后在这里查看素材</p>
+          </div>
+          <img id="graphics-image" alt="" draggable="false" hidden>
+        </div>
+        <div class="graphics-result" id="graphics-result" hidden>
+          <div class="graphics-result-head">
+            <div>
+              <p id="graphics-preview-name"></p>
+              <p class="graphics-hint" id="graphics-preview-details"></p>
+              <button type="button" class="link" id="graphics-use-reference" hidden>用作参考图</button>
+            </div>
+            <a class="soft graphics-download" id="graphics-download" download hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 PNG</a>
+          </div>
+          <p class="graphics-path" id="graphics-preview-path"></p>
+        </div>
+        <div class="graphics-grip" id="graphics-height" role="separator" tabindex="0" aria-orientation="horizontal"
+             aria-label="调整预览高度" aria-controls="graphics-stage" aria-valuenow="0"
+             title="上下拖动调整预览高度，双击恢复。也可用上下方向键。">
+          <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3 M9 15 15 9"/></svg>
+        </div>
+      </section>
+    </div>
+
+    <section class="card graphics-history" aria-labelledby="graphics-history-title">
+      <div class="graphics-card-head">
+        <h2 id="graphics-history-title"><svg aria-hidden="true"><use href="/shore-icons.svg#files"/></svg>本机素材</h2>
+        <div class="graphics-history-actions">
+          <select id="graphics-filter" aria-label="筛选素材类型">
+            <option value="">全部类型</option>
+            <option value="cover">直播封面</option>
+            <option value="overlay">直播贴片</option>
+          </select>
+          <button class="link" type="button" id="graphics-refresh"><svg aria-hidden="true"><use href="/shore-icons.svg#refresh-cw"/></svg>刷新列表</button>
+          <button class="soft" type="button" id="graphics-open-folder"><svg aria-hidden="true"><use href="/shore-icons.svg#folder-open"/></svg>打开文件夹</button>
+        </div>
+      </div>
+      <p class="graphics-hint" id="graphics-list-status" role="status">正在读取本机素材…</p>
+      <p class="notice error graphics-reveal-error" id="graphics-reveal-error" role="alert" hidden></p>
+      <ul class="graphics-list" id="graphics-list" aria-label="素材版本"></ul>
+    </section>
+
+    <footer><span>直播工作台 · 开源版</span><span>生成的 PNG 按版本保存在本机。</span></footer>
+  </main>
+  <noscript>请启用 JavaScript 后重新打开本地工作台。</noscript>
+</body>
+</html>

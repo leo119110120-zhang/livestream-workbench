@@ -1,0 +1,76 @@
+.scripts-policy { display:inline-flex; align-items:center; gap:6px }
+.scripts-workspace {
+  display:grid;
+  grid-template-columns:clamp(316px,35%,416px) minmax(0,1fr);
+  grid-template-areas:"composer editor" "library editor";
+  grid-template-rows:auto 1fr;
+  gap:16px;
+}
+.scripts-workspace > .card { min-width:0; padding:20px }
+.scripts-workspace .card-title { min-height:24px; margin-bottom:16px }
+.scripts-composer { grid-area:composer }
+.scripts-editor { grid-area:editor; display:flex; flex-direction:column }
+.scripts-library { grid-area:library; display:flex; flex-direction:column }
+.scripts-library .card-title { margin-bottom:12px }
+.scripts-form, .scripts-inputs { display:grid; grid-template-columns:minmax(0,1fr); gap:16px }
+.scripts-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.scripts-form textarea {
+  width:100%; min-height:104px; padding:10px 12px; font:inherit; font-size:14px;
+  font-weight:400; line-height:1.7; resize:vertical; color:var(--ink); outline:0;
+  background:white; border:1px solid #cfdae0; border-radius:8px;
+}
+.scripts-form textarea::placeholder { color:var(--muted); font-size:13px }
+.scripts-form textarea:enabled:hover { border-color:#96adba }
+.scripts-form textarea:focus { border-color:var(--ocean); box-shadow:0 0 0 3px var(--mist) }
+.scripts-form textarea:disabled { background:#f8fafb; opacity:1 }
+#scripts-generate { width:100%; min-height:40px }
+#scripts-detected { margin-top:-8px; color:var(--deep) }
+#scripts-edit-form { flex:1; grid-template-rows:1fr auto; gap:0 }
+.scripts-editor .card-title { margin:0; padding-bottom:16px; border-bottom:1px solid var(--line) }
+.scripts-empty { display:none; text-align:center; padding:32px 12px; color:var(--muted); font-size:13px }
+.scripts-empty svg { width:112px; height:auto; margin-bottom:12px }
+.scripts-empty strong { color:var(--ink); font-size:16px; margin-bottom:4px }
+.scripts-editor:has(#scripts-draft-state[hidden]) .scripts-empty {
+  display:grid; place-items:center; align-content:center; min-height:clamp(340px,49vh,560px);
+}
+.scripts-editor:has(#scripts-draft-state[hidden]) #scripts-edit-fields { display:none }
+#scripts-edit-fields { padding:16px 0; grid-template-rows:auto 1fr }
+#scripts-title { font-size:17px; height:44px; font-weight:600 }
+#scripts-text { flex:1 0 auto; height:clamp(272px,38vh,512px); min-height:220px; font-size:15px; line-height:1.9; padding:12px 16px }
+.scripts-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px }
+.scripts-editor .scripts-actions { border-top:1px solid var(--line); padding-top:16px }
+#scripts-status { margin-right:auto; flex:1 1 168px }
+.scripts-hint { font-size:13px; color:var(--muted); overflow-wrap:anywhere }
+.scripts-hint:empty { display:none }
+.scripts-error { margin-bottom:16px }
+#scripts-list-state { flex:1; display:grid; place-items:center; text-align:center; min-height:72px; padding:12px; border-radius:8px; background:#f7f9fa }
+#scripts-list-state:empty { display:none }
+.scripts-list { list-style:none; padding:0; margin:0; display:grid; gap:4px; max-height:264px; overflow-y:auto; scrollbar-width:thin }
+.scripts-list li { min-width:0 }
+.scripts-list button {
+  width:100%; display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left;
+  padding:10px 12px; border-radius:8px; color:var(--ink); overflow-wrap:anywhere;
+}
+.scripts-list button:enabled:hover { background:#f5f7f8 }
+.scripts-list button[aria-current=true] { background:var(--mist); color:var(--deep) }
+.scripts-list button:focus-visible { outline-offset:-3px }
+.scripts-list button small { color:var(--muted); font-size:12px; font-weight:400 }
+.scripts-list button:disabled { opacity:.6 }
+.scripts-replace { width:430px }
+
+@media (max-width:970px) {
+  .scripts-workspace { grid-template-columns:minmax(284px,36%) minmax(0,1fr); gap:12px }
+  .scripts-workspace > .card { padding:16px }
+}
+@media (max-width:800px) {
+  .scripts-workspace { grid-template-columns:minmax(0,1fr); grid-template-areas:"composer" "editor" "library"; grid-template-rows:auto }
+  .scripts-editor:has(#scripts-draft-state[hidden]) .scripts-empty { min-height:152px; padding:12px 0 }
+  .scripts-empty svg { width:80px; margin-bottom:8px }
+  .scripts-editor .scripts-actions { padding-top:12px }
+  .scripts-actions #scripts-status { flex-basis:100% }
+  #scripts-text { height:300px; padding:10px 12px }
+}
+@media (max-width:370px) {
+  .scripts-policy svg:first-child { display:none }
+  .scripts-actions button { padding-inline:12px }
+}

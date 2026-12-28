@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090710">
+  <title>今日工作台 · 直播运营工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/today.css">
+  <link rel="stylesheet" href="/seaside.css">
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/night-pages.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/shell.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/today.js" defer></script>
+</head>
+<body class="page-today">
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/today" aria-label="直播工作台 · 返回今日工作台">
+        <img src="/mark.svg" width="40" height="40" alt="">
+        <strong>直播工作台</strong><span>开源版</span>
+      </a>
+      <nav class="workbench-nav" aria-label="工作台功能">
+        <a href="/today" aria-current="page"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#house"/></svg>今日工作台</a><a href="/dashboard"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-column-big"/></svg>直播看板</a><a href="/"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#clipboard-pen-line"/></svg>直播登记</a><a href="/schedule"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#calendar-days"/></svg>直播排班</a><a href="/scripts"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#messages-square"/></svg>直播话术</a><a href="/graphics"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#image"/></svg>封面贴片</a><a href="/review"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-spline"/></svg>直播复盘</a><a href="/knowledge"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#book-open"/></svg>业务知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div hidden id="orbit-range" data-segments aria-label="统计时段" role="group">
+      <button type="button" aria-pressed="true" data-range="day">今日</button>
+      <button type="button" aria-pressed="false" data-range="week">近 7 天</button>
+      <button type="button" aria-pressed="false" data-range="month">本月</button>
+    </div>
+    <section class="coast-hero" aria-labelledby="today-title">
+      <div class="today-title">
+        <h1 id="today-title">直播工作台</h1>
+        <time id="today-date" hidden></time>
+      </div>
+      <div class="orbit-stats">
+        <dl class="today-metrics" aria-label="实播汇总">
+          <div class="orbit-stat"><dt><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#radio"/></svg>实播场次</dt><dd id="today-totals-sessions" data-roll>—</dd></div>
+          <div class="orbit-stat"><dt><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#clock-3"/></svg>实播时长</dt><dd id="today-totals-duration" data-roll>—</dd></div>
+          <div class="orbit-stat"><dt><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#users-round"/></svg>开播主播</dt><dd id="today-totals-hosts" data-roll>—</dd></div>
+        </dl>
+        <dl><div class="orbit-stat"><dt><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#calendar-clock"/></svg>计划班次</dt><dd id="today-totals-shifts" data-roll>—</dd></div></dl>
+      </div>
+      <a class="primary today-create" href="/"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#plus"/></svg>录入直播</a>
+    </section>
+    <div id="range-info" hidden role="status"></div>
+    <p class="notice error today-error" id="today-error" role="alert" hidden></p>
+    <p class="notice today-loading" id="today-loading" role="status">正在读取今日工作台…</p>
+    <div id="today-content" hidden>
+      <p class="notice warn today-board-notice" id="today-schedule-error" role="status" hidden></p>
+      <section class="workflow" aria-labelledby="flow-heading">
+        <div class="flow-head">
+          <h2 id="flow-heading">今日直播流程</h2>
+          <div class="today-source" id="today-source">
+            <span id="today-source-state" role="status"></span>
+            <time id="today-source-time" hidden></time>
+            <button id="today-refresh" type="button" class="soft" disabled>刷新飞书实播</button>
+          </div>
+        </div>
+        <div class="flow-stage">
+          <canvas aria-hidden="true" id="flow-lines"></canvas>
+          <ol class="flow-map">
+          <li class="flow-slot">
+            <button type="button" class="flow-node" data-stage="schedule" aria-expanded="false" aria-controls="flow-detail">
+              <svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#calendar-days"/></svg><span class="flow-title">直播排班</span>
+              <span class="flow-step">01</span><span class="flow-note"></span>
+            </button>
+            <span class="flow-switch" aria-hidden="true"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#plus"/></svg></span>
+            <span class="flow-chip"></span>
+          </li>
+          <li class="flow-slot">
+            <button type="button" class="flow-node" data-stage="prepare" aria-expanded="false" aria-controls="flow-detail">
+              <svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#sparkles"/></svg><span class="flow-title">开播准备</span>
+              <span class="flow-step">02</span><span class="flow-note"></span>
+            </button>
+            <span class="flow-switch" aria-hidden="true"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#plus"/></svg></span>
+            <span class="flow-chip"></span>
+          </li>
+          <li class="flow-slot">
+            <button type="button" class="flow-node" data-stage="register" aria-expanded="false" aria-controls="flow-detail">
+              <svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#clipboard-pen-line"/></svg><span class="flow-title">直播登记</span>
+              <span class="flow-step">03</span><span class="flow-note"></span>
+            </button>
+            <span class="flow-switch" aria-hidden="true"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#plus"/></svg></span>
+            <span class="flow-chip"></span>
+          </li>
+          <li class="flow-slot">
+            <button type="button" class="flow-node" data-stage="verify" aria-expanded="false" aria-controls="flow-detail">
+              <svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#list-checks"/></svg><span class="flow-title">工时核对</span>
+              <span class="flow-step">04</span><span class="flow-note"></span>
+            </button>
+            <span class="flow-switch" aria-hidden="true"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#plus"/></svg></span>
+            <span class="flow-chip"></span>
+          </li>
+          <li class="flow-slot">
+            <button type="button" class="flow-node" data-stage="review" aria-expanded="false" aria-controls="flow-detail">
+              <svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#chart-spline"/></svg><span class="flow-title">直播复盘</span>
+              <span class="flow-step">05</span><span class="flow-note"></span>
+            </button>
+            <span class="flow-switch" aria-hidden="true"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#plus"/></svg></span>
+            <span class="flow-chip"></span>
+          </li>
+          <li class="flow-slot">
+            <button type="button" class="flow-node" data-stage="dashboard" aria-expanded="false" aria-controls="flow-detail">
+              <svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#chart-column-big"/></svg><span class="flow-title">数据看板</span>
+              <span class="flow-step">06</span><span class="flow-note"></span>
+            </button>
+            <span class="flow-switch" aria-hidden="true"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#plus"/></svg></span>
+            <span class="flow-chip"></span>
+          </li>
+          </ol>
+        </div>
+        <section id="flow-detail" hidden class="card" aria-label="流程详情">
+          <div class="flow-detail-inner">
+            <div class="flow-copy"><h3></h3><p></p></div>
+            <div class="flow-actions"></div>
+            <button class="desk-tool" type="button" aria-label="收起详情"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#x"/></svg></button>
+          </div>
+        </section>
+      </section>
+
+      <div class="today-dashboard">
+        <section class="card month-progress" aria-labelledby="progress-heading">
+          <div class="today-card-head">
+            <h2 id="progress-heading">本月工时进度</h2><a class="desk-tool" href="/schedule" aria-label="查看月度排班"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#arrow-up-right"/></svg></a>
+          </div>
+          <div id="month-hosts">正在读取本月工时…</div>
+        </section>
+        <section class="card task-panel" aria-labelledby="today-tasks-title">
+          <div class="today-card-head">
+            <h2 id="today-tasks-title">逐场待办<span id="today-task-count"></span></h2>
+            <div class="today-board-actions">
+              <button id="today-order" class="link" type="button" aria-label="切换待办排序" title="切换待办排序"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#arrow-up-down"/></svg><span>时间顺序</span></button>
+              <a class="desk-tool" id="today-schedule-link" href="/schedule" aria-label="查看当天排班"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#arrow-up-right"/></svg></a>
+            </div>
+          </div>
+          <p class="today-empty today-board-empty" id="today-tasks-empty" hidden></p>
+          <ul class="today-tasks" id="today-tasks" role="list"></ul>
+        </section>
+        <aside class="card today-sidebar" aria-labelledby="today-quick-title">
+          <div class="today-card-head">
+            <h2 id="today-quick-title"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#sparkles"/></svg>开播准备</h2>
+            <button type="button" class="desk-tool" id="prep-open" aria-label="查看准备清单"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#list-checks"/></svg></button>
+          </div>
+          <div class="daily-quick">
+            <div class="prep-links">
+              <a href="/scripts"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#messages-square"/></svg>写直播话术<svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#chevron-right"/></svg></a>
+              <a href="/graphics"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#image"/></svg>制作封面贴片<svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#chevron-right"/></svg></a>
+              <a href="/knowledge"><svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#book-open"/></svg>查业务资料<svg class="shore-icon" aria-hidden="true"><use href="/shore-icons.svg#chevron-right"/></svg></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="day-notes">
+        <section class="card today-card">
+          <div class="today-card-head"><h2>今日时段</h2><small>排班 / 实播</small></div>
+          <div class="today-hours" hidden>
+            <div class="today-lane" id="today-planned-bar"></div>
+            <div class="today-lane" id="today-actual-bar"></div>
+            <div class="today-scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+          </div>
+          <p class="today-empty" id="today-actuals-empty" hidden></p>
+        </section>
+        <section class="card today-card today-inbox">
+          <div class="today-card-head"><h2>登记待处理</h2><a class="link" href="/#queue">打开队列</a></div>
+          <p class="today-empty" id="today-pending-count"></p>
+        </section>
+        <section class="card today-card today-review-box">
+          <div class="today-card-head"><h2>今日复盘</h2><a class="link" id="today-review-new" href="/review">写复盘</a></div>
+          <p class="today-empty" id="today-review-count"></p>
+          <ul class="today-reviews" id="today-reviews" aria-label="其他已保存复盘" role="list" hidden></ul>
+        </section>
+      </div>
+    </div>
+    <footer><span>直播工作台 · 开源版</span><span>实播数据以飞书《直播数据登记》原表为准。</span></footer>
+  </main>
+  <noscript>请启用 JavaScript 后重新打开本地工作台。</noscript>
+</body>
+</html>

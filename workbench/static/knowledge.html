@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090710">
+  <title>业务知识库 · 直播运营工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/knowledge.css">
+  <link rel="stylesheet" href="/seaside.css">
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/night-pages.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/shell.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/knowledge.js" defer></script>
+</head>
+<body class="page-knowledge">
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/today" aria-label="直播工作台 · 返回今日工作台">
+        <img src="/mark.svg" width="40" height="40" alt="">
+        <strong>直播工作台</strong><span>开源版</span>
+      </a>
+      <nav class="workbench-nav" aria-label="工作台功能">
+        <a href="/today"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#house"/></svg>今日工作台</a><a href="/dashboard"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-column-big"/></svg>直播看板</a><a href="/"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#clipboard-pen-line"/></svg>直播登记</a><a href="/schedule"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#calendar-days"/></svg>直播排班</a><a href="/scripts"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#messages-square"/></svg>直播话术</a><a href="/graphics"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#image"/></svg>封面贴片</a><a href="/review"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-spline"/></svg>直播复盘</a><a href="/knowledge" aria-current="page"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#book-open"/></svg>业务知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-heading"><h1>业务知识库</h1>
+      <div class="k-actions">
+        <button class="soft" id="k-refresh"><svg aria-hidden="true"><use href="/shore-icons.svg#refresh-cw"/></svg>刷新</button>
+        <button class="primary" id="k-add" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>新增资料</button>
+      </div>
+    </div>
+    <div class="k-bar">
+      <div class="k-actions"><label for="k-date">查看日期</label><input id="k-date" type="date" min="2000-01-01"><button id="k-today" class="link">今天</button></div>
+      <span id="k-count"></span>
+      <span>话术用今天的资料，复盘用开播当天的资料。</span>
+    </div>
+    <p id="k-state" role="status" hidden></p>
+    <div class="k-grid">
+      <section class="card k-side" aria-label="资料目录">
+        <div class="k-search">
+          <label for="k-query"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="k-query" placeholder="搜索标题、正文或价格" aria-label="搜索资料">
+          </label>
+          <select id="k-category" aria-label="筛选分类"></select>
+        </div>
+        <div class="k-tabs"><button data-mode="active" aria-pressed="true">当日生效</button><button data-mode="all">全部资料</button></div>
+        <div id="k-list" aria-label="业务资料列表"></div>
+      </section>
+      <section class="card k-main" id="k-main">
+        <div id="k-display">
+          <p class="k-muted">请选择一份资料。</p>
+        </div>
+        <form id="k-form" hidden>
+          <fieldset id="k-fields">
+            <div class="k-head"><h2 id="k-heading">新增资料</h2><button class="link" id="k-cancel" type="button">取消编辑</button></div>
+            <details id="k-import">
+              <summary><span id="k-source-title">交给智能助手整理</span><small id="k-source-hint">只传图片就可以</small></summary>
+              <div class="k-stack">
+                <textarea id="k-notice" rows="3" aria-label="通知或补充说明" placeholder="把截图拖到这里或直接粘贴。有额外要求再写一句，比如「按产品规格整理这些价格」。"></textarea>
+                <div class="k-actions">
+                  <label class="k-file">添加截图（可多选）<input type="file" id="k-img" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="k-image-limit"></label>
+                  <label class="k-file">导入文字<input type="file" id="k-file" accept=".txt,.md"></label>
+                  <button type="button" id="k-voice" class="link">语音输入</button>
+                  <small class="k-muted" id="k-file-status"></small>
+                </div>
+                <small id="k-image-limit" class="k-muted">最多 10 张，单张不超过 12 MB，合计不超过 36 MB。</small>
+                <div id="k-photo" hidden>
+                  <div class="k-head">
+                    <small id="k-image-count" role="status"></small>
+                    <button type="button" id="k-clear" class="link">全部移除</button>
+                  </div>
+                  <div id="k-images"></div>
+                </div>
+                <small id="k-progress" role="status" hidden></small>
+                <div class="k-head k-consent">
+                  <small id="k-privacy">请先移除个人信息。点击后将文字、截图和当日资料发给智能助手。</small>
+                  <button type="button" class="primary" id="k-suggest" aria-describedby="k-privacy" disabled>已脱敏，开始整理</button>
+                </div>
+              </div>
+            </details>
+            <section id="k-result" hidden aria-label="资料草稿"></section>
+            <div id="k-alerts" role="status" hidden></div>
+            <div class="k-head k-submit" id="k-submit" hidden>
+              <span id="k-review-note" class="k-muted">核对无误后即可发布。</span>
+              <button class="primary" type="button" id="k-save" disabled>确认发布</button>
+            </div>
+            <details id="k-before" hidden><summary>对照原版本</summary><div id="k-origin"></div></details>
+            <details id="k-edit">
+            <summary id="k-edit-label">手动填写</summary>
+            <div class="k-stack">
+            <div class="k-title-fields">
+              <label class="field">分类<select id="k-kind" required></select></label>
+              <label class="field">标题<input id="k-title" placeholder="例如，新品体验活动" maxlength="52" required></label>
+            </div>
+            <label class="field">业务内容<textarea id="k-body" rows="6" maxlength="10000" required placeholder="写明适用人群、条件、包含内容、限制和例外。"></textarea></label>
+            <div class="k-dates">
+              <label class="field">生效日<input type="date" id="k-start" min="2000-01-01" required></label>
+              <label class="field">截止日（含当日，可留空）<input type="date" id="k-end" min="2000-01-01"></label>
+            </div>
+            <div class="k-prices">
+              <div class="k-head"><strong>允许口播的套餐总价</strong><button type="button" class="link" id="k-offer">＋ 添加报价</button></div>
+              <p class="k-muted">只有列在这里的金额可用于生成话术。请填写人数、时长和活动条件。</p>
+              <div id="k-offers"></div>
+            </div>
+            <label class="check" id="k-retire-wrap"><input type="checkbox" id="k-retire">从生效日起停用本条资料</label>
+            <div class="k-effect" id="k-effect"></div>
+            <div class="k-actions">
+              <button type="button" class="soft" id="k-done">查看整理结果</button>
+            </div>
+            </div>
+            </details>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+    <footer><span>直播工作台 · 开源版</span><span>资料与历史版本保存在本机</span></footer>
+  </main>
+  <dialog id="k-viewer" aria-labelledby="k-viewer-title">
+    <div class="dialog-head">
+      <strong id="k-viewer-title"></strong>
+      <button type="button" id="k-close-viewer" class="link">关闭</button>
+    </div>
+    <div class="dialog-body"><img id="k-large" alt="放大的参考截图"></div>
+  </dialog>
+</body>
+</html>

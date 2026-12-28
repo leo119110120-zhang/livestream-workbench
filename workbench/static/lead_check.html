@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="@MODE@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>线索表只读测试 · 直播工作台</title>
+<style nonce="@NONCE@">
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#173533;font:15px/1.75 "Segoe UI","Microsoft YaHei UI",sans-serif}
+header{padding:17px 5%;background:#fff;border-bottom:1px solid #dfe7e5;font-weight:650;font-size:18px}
+header span{color:#55736c;font-weight:400;font-size:14px;border-left:1px solid #dfe7e5;padding-left:14px;margin-left:14px}
+main{width:min(610px,92%);margin:6vh auto 32px}
+section{border-radius:16px;border:1px solid #dce6e4;background:white;padding:clamp(18px,4vw,32px);box-shadow:0 4px 12px #19353907}
+h1{font-size:24px;margin:10px 0 2px}
+p{margin:6px 0}
+mark{padding:4px 10px;border-radius:6px;color:#067362;background:#e8f5ef;font-size:13px}
+ul{padding:15px 12px 15px 34px;background:#f4f8f7;border-radius:10px;margin:18px 0}
+li+li{margin-top:7px}
+code{font-size:12px;color:#57716b;overflow-wrap:anywhere}
+button,a{font:inherit;color:#067362;font-weight:600;cursor:pointer}
+button{border:0;border-radius:9px;min-height:44px;background:transparent}
+#begin{color:white;background:#067362;padding:0 20px}
+#begin:disabled{opacity:.6;cursor:default}
+#state{color:#07584b;overflow-wrap:anywhere;margin-top:14px}
+#state.bad{color:#97320f}
+#fields span{display:inline-block;border-radius:6px;background:#edf5f2;color:#254942;margin:3px;padding:4px 8px}
+small,footer{display:block;color:#5b746e;font-size:13px}
+small{margin:12px 0 18px}
+footer{margin:14px 6px}
+#link{margin-right:15px}
+[hidden],[data-mode=headers] .sample,[data-mode=sample] .headers{display:none!important}
+#fields p{font-size:14px;margin:10px 0 4px}
+label{display:flex;align-items:flex-start;gap:8px;font-size:14px;margin-bottom:12px;cursor:pointer}
+input{accent-color:#067362;flex-shrink:0;width:17px;height:17px;margin:4px 0}
+</style>
+</head>
+<body>
+<header>直播工作台<span>开源版</span></header>
+<main>
+<section>
+<mark>本机临时测试 · 只读</mark>
+<h1 class="headers">核对飞书线索表权限</h1>
+<h1 class="sample">核对线索和实播场次</h1>
+<p>目标为 @SITE@ 上你提供的线索表视图。</p>
+<p>请使用平时能编辑这张表的<strong>个人飞书账号</strong>，在飞书官方页面核对应用和权限。</p>
+<ul>
+<li>查看知识空间节点信息　<code>wiki:node:read</code></li>
+<li>获取多维表格字段信息　<code>base:field:read</code></li>
+<li class="sample">根据条件搜索记录　<code>base:record:retrieve</code></li>
+</ul>
+<p class="headers">本次仅核对节点和表头。页面显示字段数量及与复盘有关的列名，不读取客户记录，不写入飞书，不调用大模型。</p>
+<div class="sample">
+<p><strong>本页仅验证读取权限，不读取卡号。</strong> 如需按直播卡号统计，请打开工作台的「直播复盘」页。</p>
+<p>本次仅查询指定视图首批最多 50 条记录的<strong>进电时间、线上账号来源、主播归属、有效</strong>四列，在本机与已缓存的实播场次核对。</p>
+<p>若「主播归属」为人员列，本机仅用主播显示名匹配，不查询通讯录或关联表。若类型不支持，将跳过该列。没有明确主播的记录只作待核对提示。</p>
+<p>不查询客户姓名、联系方式或跟进正文。明细不保存、不发给模型，不写入飞书。测试结果不计入复盘业绩。</p>
+</div>
+<small>授权范围由飞书页面列明。若应用、账号或权限不符合预期，请取消。测试程序不保存用户令牌，也不申请离线访问权限。</small>
+<label class="sample" id="consent"><input id="agree" type="checkbox">同意在上述四列内核验，主播显示名只在本机匹配。仅将计数、字段类型和核验状态反馈给本机助手。</label>
+<button id="begin">用个人飞书测试</button>
+<a id="link" href="#" hidden target="_blank" rel="noreferrer noopener">打开飞书授权页 ↗</a>
+<button id="cancel" hidden>停止等待</button>
+<p id="state" role="status"></p>
+<div id="fields"></div>
+<small id="hint" hidden>若提示缺少用户身份权限，请在<a href="https://open.feishu.cn/app" rel="noopener noreferrer" target="_blank">飞书开放平台</a>打开原应用，进入「权限管理」的「用户身份权限」，核对上面列出的只读权限的开通和发布状态。无需改动直播登记绑定。</small>
+</section>
+<footer>授权链接限时有效。请勿把验证码、授权链接或密钥发送给他人。关闭此页后测试停止轮询。</footer>
+</main>
+<script nonce="@NONCE@">
+const el = id => document.getElementById(id);
+const sample = document.documentElement.dataset.mode==="sample";
+if (sample) {
+  el("begin").textContent="授权并核验最多 50 条";
+  el("begin").disabled=true;
+  el("agree").checked=false;
+  el("agree").onchange=()=>{el("begin").disabled=!el("agree").checked;};
+}
+let ticket = "", timeout;
+async function call(action, token="") {
+  const confirmed=sample&&el("agree").checked;
+  const res = await fetch("/"+action, {method:"POST", headers:{"Content-Type":"application/json","X-Workbench":"local"},body:JSON.stringify({ticket:token,confirmSample:confirmed,confirmHost:confirmed})});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || "本机测试已结束。");
+  return data;
+}
+function display(text, error=false) {
+  el("state").textContent=text;
+  el("state").classList.toggle("bad",error);
+  el("hint").hidden=!error || !/用户身份权限|99991672|未授权所需/.test(text);
+}
+function finish() {
+  clearTimeout(timeout);
+  ticket="";
+  sessionStorage.removeItem("livestream.lead-ticket");
+  el("agree").checked=false;
+  el("consent").hidden=false;
+  el("begin").disabled=sample;
+  el("begin").hidden=false;
+  el("begin").textContent=sample?"重新授权核验":"重新测试";
+  el("link").hidden=el("cancel").hidden=true;
+  el("link").removeAttribute("href");
+}
+function fail(error) {
+  finish();
+  display(error instanceof TypeError ? "本机测试入口已关闭或连接中断。" : error.message,true);
+}
+function showStats(data) {
+  const s=data.stats;
+  display("只读核验完成。样本 "+s.total+" 条，唯一匹配 "+s.match+" 条，待核对 "+(s.total-s.match)+" 条。");
+  const add=(tag,text)=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    el("fields").append(node);
+  };
+  if (s.total!==s.match) {
+    add("p","每条待核对记录只列一个原因");
+    for (const [key,name] of Object.entries({time_omitted:"未返回进电时间字段",time_blank:"时间内容为空",time_unsupported:"时间结构未识别",time_only:"只有时刻",time_no_year:"缺年份",time_date_only:"只有日期",time_midnight:"零点待确认",time_invalid:"时间写法未识别",no_account:"账号缺失或未匹配",no_host:"主播未明确",out_of_slot:"未找到对应时段",ambiguous:"多个场次重叠",conflict:"主播不一致"})) {
+      if (s[key]) add("span",name+" "+s[key]+" 条");
+    }
+    if (s.candidate) add("p","主播未明确的记录中，有 "+s.candidate+" 条按账号和进电时间可定位到一个候选场次，暂未归属。");
+  }
+  add("p","各列可识别的非空值");
+  for (const name of Object.keys(data.types)) {
+    const count=data.skipped.includes(name)?"未查询":data.present[name]+"/"+s.total;
+    add("span",name+" · "+data.types[name]+" · "+count);
+  }
+  add("small",(data.more?"本次只取首批样本，未读取其余记录。":"")+"本次未核对卡号，不能据此计算直播线索数。「有效」有值不代表判定有效。仅匹配账号、主播一致且时间只落在一个实播时段的记录。");
+}
+async function poll(token) {
+  if (!token || token!==ticket) return;
+  try {
+    const data=await call("poll",token);
+    if (token!==ticket) return;
+    if (data.state==="pending") {
+      timeout=setTimeout(()=>poll(token),5100);
+      return;
+    }
+    finish();
+    if (sample) return showStats(data);
+    display("表头读取成功，共 "+data.count+" 个字段。以下是可能用于复盘的列名。尚未测试记录读取权限。");
+    for (const name of data.fields) {
+      const span=document.createElement("span");
+      span.textContent=name;
+      el("fields").append(span);
+    }
+  } catch(e) { if (ticket===token) fail(e); }
+}
+el("begin").onclick=async()=>{
+  if (sample && !el("agree").checked) return;
+  el("consent").hidden=true;
+  el("fields").replaceChildren();
+  el("begin").disabled=true;
+  display("正在向飞书申请本次只读测试…");
+  const popup=window.open("about:blank","_blank");
+  if (popup) popup.opener=null;
+  try {
+    const data=await call("begin");
+    ticket=data.ticket;
+    sessionStorage.setItem("livestream.lead-ticket",ticket);
+    el("link").href=data.url;
+    el("link").hidden=el("cancel").hidden=false;
+    el("begin").hidden=true;
+    display("请在飞书确认授权，再回到本页查看结果。链接约 "+Math.ceil(data.seconds/60)+" 分钟内有效。");
+    timeout=setTimeout(()=>poll(ticket),5100);
+    if (popup) popup.location.replace(data.url);
+  } catch(e) { if (popup) popup.close(); fail(e); }
+};
+el("cancel").onclick=async()=>{
+  const token=ticket;
+  finish();
+  display("已停止等待。若飞书授权页仍开着，请关闭它。");
+  try { await call("cancel",token); } catch {}
+};
+ticket=sessionStorage.getItem("livestream.lead-ticket") || "";
+if (ticket) {
+  el("consent").hidden=true;
+  el("begin").hidden=true;
+  el("cancel").hidden=false;
+  display("正在检查本次授权状态…");
+  poll(ticket);
+}
+</script>
+</body>
+</html>

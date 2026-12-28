@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090710">
+  <title>直播复盘 · 直播运营工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/review.css">
+  <link rel="stylesheet" href="/seaside.css">
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/night-pages.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/shell.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/review.js" defer></script>
+</head>
+<body class="page-review">
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/today" aria-label="直播工作台 · 返回今日工作台">
+        <img src="/mark.svg" width="40" height="40" alt="">
+        <strong>直播工作台</strong><span>开源版</span>
+      </a>
+      <nav class="workbench-nav" aria-label="工作台功能">
+        <a href="/today"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#house"/></svg>今日工作台</a><a href="/dashboard"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-column-big"/></svg>直播看板</a><a href="/"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#clipboard-pen-line"/></svg>直播登记</a><a href="/schedule"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#calendar-days"/></svg>直播排班</a><a href="/scripts"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#messages-square"/></svg>直播话术</a><a href="/graphics"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#image"/></svg>封面贴片</a><a href="/review" aria-current="page"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-spline"/></svg>直播复盘</a><a href="/knowledge"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#book-open"/></svg>业务知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-heading">
+      <h1>直播复盘</h1>
+      <div class="review-refresh">
+        <span class="review-hint" id="history-sync" role="status"></span>
+        <button class="soft" id="history-refresh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5M4 18v-5h5M5 9a8 8 0 0 1 14-2l1 4M4 13l1 4a8 8 0 0 0 14-2"/></svg>刷新飞书实播</button>
+        <button class="soft" id="review-history-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v5h5M3 9a9 9 0 1 1 0 6M12 7v5l3 2"/></svg>历史复盘</button>
+      </div>
+    </div>
+    <p class="notice error review-error" id="review-error" role="alert" tabindex="-1" hidden></p>
+    <div class="review-workspace">
+      <section class="card review-card" aria-labelledby="review-source-title">
+        <div class="review-card-head">
+          <h2 id="review-source-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-4M8 12h8m-8 4h5"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>复盘材料</h2>
+          <button class="link" id="session-toggle" type="button" aria-expanded="false" aria-controls="session-find" hidden>查找场次</button>
+        </div>
+        <form class="review-form" id="review-source-form">
+          <fieldset class="review-inputs" id="review-source-fields">
+            <label class="field" id="session-find" hidden><input type="search" aria-label="查找场次" id="session-search" placeholder="输入日期、主播、平台或账号"></label>
+            <label class="field" for="review-session"><span class="sr-only">直播场次</span>
+              <select id="review-session" aria-describedby="review-session-state" disabled><option value="">手动填写场次</option></select>
+            </label>
+            <p class="review-hint" id="review-session-state" role="status"></p>
+            <div class="review-meta-fields" id="manual-meta">
+              <label class="field">直播日期<input id="review-date" type="date" min="2000-01-01" required></label>
+              <label class="field">主播<input id="review-host" type="text" list="review-hosts" maxlength="24" placeholder="输入或选择主播" required></label>
+              <datalist id="review-hosts"></datalist>
+            </div>
+            <div class="review-screenshot" id="review-screenshot" hidden>
+              <p class="review-hint" id="review-screenshot-state" role="status"></p>
+              <a class="review-screenshot-preview" id="review-screenshot-link" target="_blank" rel="noopener noreferrer" hidden>
+                <img id="review-session-image" alt="本场登记截图"><span>查看登记截图 ↗</span>
+              </a>
+            </div>
+            <div class="review-sources">
+              <div class="source-entry">
+                <button type="button" id="export-refresh" class="source-action" aria-describedby="export-badge" disabled>匹配本机报表</button>
+                <details id="export-panel" class="source-section" hidden>
+                  <summary><strong class="sr-only">报表详情</strong><span id="export-badge" role="status">未匹配</span></summary>
+                  <div class="source-body">
+                    <div class="lead-tools">
+                      <button type="button" class="link" id="desktop-folder">混合导入目录</button>
+                      <button type="button" class="link" id="export-folder" title="打开视频号报表文件夹">汇总目录</button>
+                      <button type="button" class="link" id="detail-folder" title="打开视频号明细文件夹">明细目录</button>
+                    </div>
+                    <p id="export-status" class="review-hint" role="status"></p>
+                    <div id="export-matches"></div>
+                    <div id="export-summary" class="review-hint" aria-live="polite"></div>
+                    <details class="review-more">
+                      <summary>文件放在哪儿？</summary>
+                      <p class="review-hint">「混合导入目录」按文件名匹配场次。汇总文件名用“账号_年月日_时分”，明细文件名再加“_分时趋势”“_引流短视频明细”或“_观众画像”。放好后点「匹配本机报表」。</p>
+                      <p class="review-hint">也可把汇总 CSV、JSON 放到汇总目录，三种 CSV 明细放到明细目录。更新文件后，请重新匹配。</p>
+                      <p class="review-hint">只使用选中的统计、引流前五条标题和观众分组，评论原文留在本机。报表用于补齐登记，差异可在上方核对，不改飞书。</p>
+                    </details>
+                  </div>
+                </details>
+              </div>
+              <div class="source-entry">
+                <button type="button" id="lead-refresh" class="source-action" aria-describedby="lead-badge" disabled>关联飞书线索</button>
+                <details id="company-panel" class="source-section">
+                  <summary><strong class="sr-only">线索详情与设置</strong><span id="lead-badge" role="status">未关联</span></summary>
+                  <div class="source-body">
+                    <div class="lead-row">
+                      <span id="lead-binding"></span>
+                      <div class="lead-tools">
+                        <button type="button" class="soft" id="lead-open" aria-haspopup="dialog">授权设置</button>
+                      </div>
+                      <button type="button" class="link" id="lead-cancel" hidden>取消同步</button>
+                    </div>
+                    <p class="review-hint" id="lead-progress" role="status"></p>
+                    <button type="button" class="link" id="lead-names" aria-haspopup="dialog" hidden>核对主播名称</button>
+                    <a id="lead-link" hidden target="_blank" rel="noreferrer noopener">重新打开飞书授权页 ↗</a>
+                    <div id="lead-new" hidden>
+                      <strong id="lead-new-title">发现新卡号</strong>
+                      <p class="review-hint">只选直播用的卡号。没选的这次不统计，下次还会提醒。</p>
+                      <div id="lead-choices"></div>
+                      <div class="lead-actions">
+                        <button id="lead-approve" type="button" class="primary" disabled>确认所选并继续</button>
+                        <button id="lead-skip" type="button" class="soft">全部暂不计入</button>
+                      </div>
+                    </div>
+                    <div class="lead-row lead-result">
+                      <details class="review-more" id="lead-detail" hidden>
+                        <summary>查看匹配详情</summary>
+                        <div id="lead-preview" hidden></div>
+                        <p class="review-hint" id="lead-state"></p>
+                        <div class="lead-cards" id="lead-cards-result"></div>
+                      </details>
+                      <div id="lead-use-box" hidden><button type="button" class="link" id="lead-use" title="用这份汇总替代登记或手填的线索数，不会重复计算" aria-pressed="false">用于本场</button></div>
+                    </div>
+                  </div>
+                </details>
+                <button type="button" class="link" id="lead-reuse" title="仅在本机核对当前场次，不重新访问飞书" hidden>沿用上次核对的线索</button>
+              </div>
+              <details class="source-section" id="review-data">
+                <summary><strong>参考数据</strong><span>登记指标、历史对比、业务资料</span></summary>
+                <div class="source-body">
+                  <div id="review-metrics" hidden></div>
+                  <div id="review-history"></div>
+                  <div class="review-subhead"><strong>当日业务资料</strong><a href="/knowledge" target="_blank" rel="noopener" id="review-kb">知识库 ↗</a></div>
+                  <div id="review-policies" class="review-hint"></div>
+                </div>
+              </details>
+            </div>
+            <div class="review-inputs transcript-box" id="transcript-box">
+              <div class="review-source-row">
+                <select id="review-source-type" aria-label="素材类型"><option value="transcript">直播逐字稿</option><option value="notes">场次说明</option></select>
+                <span class="review-hint" id="review-count"></span>
+                <label id="review-transcript-import" class="file-pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>导入文件
+                  <input id="review-transcript-file" type="file" multiple accept=".txt,.md,.srt,.vtt" aria-describedby="review-transcript-state">
+                </label>
+              </div>
+              <label class="field" for="review-source-text">
+                <span id="review-source-label" hidden>直播逐字稿</span>
+                <textarea id="review-source-text" rows="4" placeholder="粘贴逐字稿或拖入文件，支持 TXT、MD、SRT、VTT，最多 100 万字。" required></textarea>
+              </label>
+              <p class="review-hint" id="review-transcript-state" role="status"></p>
+              <label id="edited-field" class="check review-hint" hidden><input id="review-edited" type="checkbox">这份逐字稿有删减</label>
+              <div class="review-meta-fields" id="timing-fields" hidden>
+                <label class="field">字幕计时起点<select id="review-zero"><option value="">不确定或剪辑后重新计时</option><option value="start">从开播开始</option><option value="offset">从中途开始</option></select></label>
+                <label class="field" id="offset-field" hidden>开播后多久开始<input id="review-offset" placeholder="00:12:00" inputmode="text"></label>
+              </div>
+              <p id="review-coverage" class="review-hint" role="status"></p>
+            </div>
+            <div class="review-inputs" id="trial-check" hidden>
+              <strong>上次的实验，这场试了吗？</strong>
+              <p id="trial-action"></p>
+              <label class="field"><span id="trial-goal"></span><select id="trial-status" aria-label="上次实验执行情况">
+                <option value="unknown">还不确定</option><option value="yes">已执行</option><option value="no">未执行</option>
+              </select></label>
+            </div>
+            <label class="field"><span class="sr-only">复盘重点（选填）</span><input id="review-goal" maxlength="3000" placeholder="复盘重点（选填），如场观高但来电少"></label>
+            <details class="review-more" id="supplement">
+              <summary>补充材料 <small>截图、评论、对照稿<span id="manual-hint">、手填线索</span></small></summary>
+              <div class="review-inputs">
+                <div id="manual-leads" class="review-meta-fields">
+                  <label class="field">毛线索<input type="number" id="review-leads" min="0" max="99999999" step="1" placeholder="未登记"></label>
+                  <label class="field">有效线索<input type="number" id="review-valid" min="0" max="99999999" step="1" placeholder="未登记"></label>
+                </div>
+                <p class="review-hint">同场截图每类一张，合计不超过 24 MB。</p>
+                <div id="review-pictures"></div>
+                <label class="field">直播评论或问答<textarea id="review-comments" rows="3" placeholder="保留时间，去掉昵称和联系方式。最多 4 万字。"></textarea></label>
+                <label class="field">其他主播对照稿<textarea id="review-comparison" rows="3" placeholder="用于核对重复表达，最多 4 万字。"></textarea></label>
+              </div>
+            </details>
+            <div class="privacy-area">
+              <label class="check review-privacy"><input id="review-privacy" type="checkbox" required aria-describedby="review-privacy-hint">材料里已去掉客户姓名和联系方式</label>
+              <p class="review-hint" id="review-privacy-hint"></p>
+            </div>
+          </fieldset>
+          <p class="review-hint" id="review-availability" role="status">正在检查智能助手…</p>
+          <button class="primary" id="review-generate" type="submit" disabled>生成复盘</button>
+        </form>
+      </section>
+
+      <section class="card review-card review-output" aria-labelledby="review-editor-title">
+        <div class="review-card-head">
+          <h2 id="review-editor-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16v-5m4 5V7m4 9v-3"/></svg><span id="result-title">本场数据</span></h2>
+          <div class="result-tools">
+            <span class="review-clock"><svg aria-hidden="true"><use href="/shore-icons.svg#clock-3"/></svg><span id="preview-duration" class="review-hint"></span></span>
+            <span class="badge" id="review-draft-state" hidden></span>
+            <button type="button" class="link" id="result-toggle" hidden>查看数据</button>
+            <button type="button" class="link" id="session-report" hidden>打开本场复盘</button>
+          </div>
+        </div>
+        <p class="review-hint" id="review-editor-meta" hidden></p>
+        <div id="review-context">
+          <dl id="preview-metrics" hidden></dl>
+          <div id="preview-tabs" class="report-tabs" role="group" aria-label="本场数据明细" hidden></div>
+          <div id="preview-sections"></div>
+          <div id="preview-fallback" hidden></div>
+          <div id="preview-empty">
+          <svg viewBox="0 0 120 92" aria-hidden="true">
+            <rect x="20" y="19" width="70" height="58" rx="7" fill="#e5f1f5" stroke="#bedae3" transform="rotate(-8 55 48)"/>
+            <rect x="29" y="13" width="72" height="61" rx="7" fill="#fff" stroke="#82adbb"/>
+            <path d="M30 27h70" stroke="#c8dfe6"/>
+            <circle cx="39" cy="20" r="2" fill="#7ca9b6" stroke="none"/>
+            <circle cx="46" cy="20" r="2" fill="#b5d7e1" stroke="none"/>
+            <path d="M41 62V51h7v11zm14 0V43h7v19zm14 0V48h7v14zm14 0V37h7v25Z" fill="#b6dae3" stroke="none"/>
+            <path d="m42 45 16-9 14 4 15-10" stroke="var(--ocean)" stroke-width="2.4"/>
+            <circle cx="87" cy="30" r="3" fill="var(--ocean)" stroke="none"/>
+          </svg>
+          <h3 id="empty-heading">选择直播场次</h3>
+          <p id="empty-hint">选场后可按需匹配报表、关联线索。</p>
+          </div>
+        </div>
+        <div id="review-running" hidden role="status"><strong id="job-message"></strong><progress id="job-progress" value="0" max="1"></progress>
+          <small>可以先去其他页面工作，再回来查看进度。</small></div>
+        <form class="review-form" id="review-editor-form" hidden>
+          <div class="report-tabs" id="report-tabs" role="group" aria-label="复盘内容" hidden>
+            <button type="button" data-view="brief">速览</button><button type="button" data-view="bands">分时对照</button>
+            <button type="button" data-view="video">短视频</button>
+            <button type="button" data-view="teaching" id="teaching-tab" hidden>原话带练</button>
+            <button type="button" data-view="coach">主播改进</button>
+            <button type="button" data-view="full">全文</button>
+          </div>
+          <article id="report-view" aria-label="复盘正文" tabindex="-1" hidden></article>
+          <label class="field" id="review-raw" for="review-markdown" hidden>
+            <span>编辑报告</span><textarea id="review-markdown" rows="14" maxlength="120000" disabled required></textarea>
+          </label>
+          <div class="review-actions">
+            <p class="review-hint" id="review-status" role="status"></p>
+            <button type="button" class="soft" id="coach-image" title="下载主播改进卡 PNG 图片" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+              <span id="coach-image-label">保存图片</span>
+            </button>
+            <button type="button" class="link" id="review-copy" hidden>复制</button>
+            <button type="button" class="link" data-view="edit" id="review-edit">编辑</button>
+            <button class="primary" id="review-save" type="submit" disabled>保存复盘</button>
+          </div>
+        </form>
+        <div id="review-chat" hidden>
+          <div class="review-card-head">
+            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.5 8.5 0 0 1-8.5 8.5A9 9 0 0 1 7 18.3L3 20l1.4-4.3A8.5 8.5 0 1 1 20 11ZM8 9h7m-7 4h4"/></svg>复盘助手</h2>
+            <button type="button" class="link" id="chat-clear" hidden>清空对话</button>
+          </div>
+          <p class="review-hint" id="chat-help">生成或打开历史复盘后，就能围绕报告提问。</p>
+          <div id="chat-log" role="log" aria-label="本场复盘对话" aria-live="polite"></div>
+          <p id="chat-state" class="review-hint" role="status"></p>
+          <form id="chat-form">
+            <textarea rows="2" id="chat-question" maxlength="2000" aria-label="向复盘助手提问" aria-describedby="chat-help" placeholder="下一场开头 3 分钟，主播可以怎么讲？" disabled></textarea>
+            <button id="chat-send" class="primary" type="submit" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3"/></svg>发送</button>
+          </form>
+        </div>
+      </section>
+    </div>
+    <footer><span>直播工作台 · 开源版</span><span>复盘报告保存在本机</span></footer>
+  </main>
+
+  <dialog id="lead-dialog" aria-labelledby="lead-title">
+    <div class="dialog-head"><h2 id="lead-title">关联飞书线索</h2></div>
+    <div class="dialog-body review-inputs">
+      <p>按来电时间、账号和主播匹配场次。只读，每 15 分钟比较来电和已判有效的价值。有连续字幕时，分三段回看来电前 1–5、6–15、16–30 分钟的讲解。报告只显示汇总，不显示个人来电时间。</p>
+      <label class="field" id="lead-url-box" hidden>线索表链接<input id="lead-url" type="text" autocomplete="off" placeholder="粘贴飞书线索表的视图链接"></label>
+      <fieldset class="lead-options">
+        <legend>想查看哪些内容？</legend>
+        <label><input id="lead-counts" type="radio" name="lead-mode" checked><span>只看线索数量<small>汇总来电、有效和待判定数量，不读跟进记录。</small></span></label>
+        <label><input id="lead-notes" type="radio" name="lead-mode"><span>也看客户需求<small>在本机分析前六次跟进，汇总需求和顾虑，不发原话。</small></span></label>
+      </fieldset>
+      <details class="review-more" id="lead-scope">
+        <summary>查看读取范围和直播卡号</summary>
+        <div class="review-inputs">
+          <p id="lead-site"></p>
+          <p>读取此视图全部可见记录的卡号、进电时间、线上账号来源、主播归属、有效、手机号归属地、重复判定和年龄。只在本机核对主播显示名，不查通讯录。选「也看客户需求」会多读首追到六追。</p>
+          <div>系统会识别以“直播”或“【直播”开头的卡号，只统计你确认的卡号。发现新卡号，等你确认后再计入。<div class="lead-cards" id="lead-cards"></div></div>
+        </div>
+      </details>
+      <p class="review-hint" id="lead-explain">只在你点击关联时读取线索。本机可加密保存授权，不保存客户明细。</p>
+      <button id="lead-disconnect" type="button" class="link" hidden>解除绑定</button>
+    </div>
+    <div class="dialog-actions lead-bind-actions">
+      <button class="soft" type="button" id="lead-dismiss">取消</button>
+      <button class="link" type="button" id="lead-once" disabled>仅本次授权</button>
+      <button class="primary" type="button" id="lead-begin" disabled>关联并记住授权</button>
+    </div>
+  </dialog>
+  <dialog id="names-dialog" aria-labelledby="names-title">
+    <div class="dialog-head"><h2 id="names-title">核对主播名称</h2></div>
+    <div class="dialog-body review-inputs">
+      <p id="names-guide">请核对每位主播的飞书姓名。不确定的选「暂不对应」。只有点确认后，所选姓名才会用于匹配来电。</p>
+      <div id="names-rows"></div>
+      <p class="review-hint">条数是这个姓名在该主播直播时段内、同一账号下的历史来电数。对应关系只在本机加密保存。</p>
+      <div id="names-accounts" hidden></div>
+      <p class="review-hint" id="names-status" role="status"></p>
+    </div>
+    <div class="dialog-actions">
+      <button class="soft" type="button" id="names-cancel" autofocus>取消</button>
+      <button class="primary" type="button" id="names-save" disabled>确认对应并更新</button>
+    </div>
+  </dialog>
+  <dialog id="review-library" aria-labelledby="review-library-title">
+    <div class="dialog-head"><h2 id="review-library-title">历史复盘</h2><button class="link" type="button" id="review-library-close">关闭</button></div>
+    <div class="dialog-body">
+      <p class="review-hint" id="review-list-state" role="status">正在读取本机复盘…</p>
+      <ul class="review-list" id="review-list" aria-label="已保存的复盘"></ul>
+    </div>
+    <div class="dialog-actions"><button class="link" id="review-reload" type="button" disabled>刷新列表</button></div>
+  </dialog>
+
+  <dialog id="review-replace" aria-labelledby="review-replace-title" aria-describedby="review-replace-message">
+    <div class="dialog-head"><h2 id="review-replace-title">当前复盘尚未保存</h2></div>
+    <div class="dialog-body"><p id="review-replace-message"></p></div>
+    <div class="dialog-actions">
+      <button class="soft" id="review-replace-cancel" type="button" autofocus>继续编辑</button>
+      <button class="primary" id="review-replace-confirm" type="button">继续</button>
+    </div>
+  </dialog>
+  <noscript>请启用 JavaScript 后重新打开本地工作台。</noscript>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090710">
+  <title>直播排班 · 直播运营工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/schedule.css">
+  <link rel="stylesheet" href="/seaside.css">
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/night-pages.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/shell.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/schedule.js" defer></script>
+</head>
+<body class="page-schedule">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10m6-10v10M3 15h18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.4-.7L4 21l1.3-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 11.5h8M8 15h5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5v.5a6.5 6.5 0 0 0 13 0v-.5M12 18.5V22m-3 0h6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-6.1 18-3.7-8.2L3 9.1 21 3ZM11.2 12.8 21 3"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5m-5-5h11a5 5 0 0 1 5 5"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/today" aria-label="直播工作台 · 返回今日工作台">
+        <img src="/mark.svg" width="40" height="40" alt="">
+        <strong>直播工作台</strong><span>开源版</span>
+      </a>
+      <nav class="workbench-nav" aria-label="工作台功能">
+        <a href="/today"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#house"/></svg>今日工作台</a><a href="/dashboard"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-column-big"/></svg>直播看板</a><a href="/"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#clipboard-pen-line"/></svg>直播登记</a><a href="/schedule" aria-current="page"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#calendar-days"/></svg>直播排班</a><a href="/scripts"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#messages-square"/></svg>直播话术</a><a href="/graphics"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#image"/></svg>封面贴片</a><a href="/review"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-spline"/></svg>直播复盘</a><a href="/knowledge"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#book-open"/></svg>业务知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap schedule-main">
+    <div class="page-heading schedule-heading">
+      <h1>直播排班</h1>
+      <form id="schedule-month-form" class="schedule-month-form">
+        <div class="schedule-stepper">
+          <button class="icon-button" id="schedule-prev" type="button" aria-label="上个月" disabled><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <label class="field schedule-month-input">
+            <span class="schedule-sr">排班月份</span>
+            <input id="schedule-month" type="month" min="2000-01" max="2099-12" required disabled>
+          </label>
+          <button class="icon-button" id="schedule-next" type="button" aria-label="下个月" disabled><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <button class="soft" id="schedule-current" type="button" hidden>回到本月</button>
+      </form>
+    </div>
+
+    <section class="schedule-source" aria-labelledby="schedule-source-title">
+      <div class="schedule-source-icon"><svg aria-hidden="true"><use href="#i-sheet"/></svg></div>
+      <div class="schedule-source-copy">
+        <h2 id="schedule-source-title">飞书实播数据</h2>
+        <p id="schedule-freshness" aria-live="polite">正在打开排班…</p>
+        <p id="schedule-snapshot-detail" hidden></p>
+      </div>
+      <button class="primary" id="schedule-refresh" type="button" aria-describedby="schedule-dirty-hint" disabled>
+        <svg aria-hidden="true"><use href="#i-refresh"/></svg><span>刷新飞书实播</span>
+      </button>
+    </section>
+    <div class="schedule-error" id="schedule-error-box" hidden>
+      <p class="notice error" id="schedule-error" role="alert" tabindex="-1"></p>
+      <a class="soft" id="schedule-settings" href="/?settings=feishu" target="_blank" rel="noopener" hidden>打开飞书设置</a>
+      <button class="soft" id="schedule-reload" type="button" hidden>重新载入</button>
+    </div>
+    <p class="notice schedule-feedback" id="schedule-feedback" role="status" hidden></p>
+
+    <form id="schedule-editor" hidden>
+      <fieldset id="schedule-edit-fields" disabled>
+        <section class="schedule-summary" aria-labelledby="schedule-summary-title">
+          <div class="schedule-section-head">
+            <div>
+              <h2 id="schedule-summary-title">主播月度工时</h2>
+              <p>单位为小时，修改月目标后保存生效</p>
+            </div>
+            <div class="schedule-legend"><span>累计实播</span><span>后续排班</span><span>尚需安排</span></div>
+          </div>
+          <div class="schedule-hosts" id="schedule-hosts"></div>
+        </section>
+
+      </fieldset>
+
+      <div class="card schedule-save-bar" id="schedule-save-bar" hidden>
+        <div class="schedule-save-copy">
+          <p id="schedule-edit-state" aria-live="polite"></p>
+          <p id="schedule-dirty-hint" hidden>保存月度目标或撤销目标修改后可刷新飞书和切换月份。</p>
+        </div>
+        <div class="schedule-save-actions">
+          <button class="link" id="schedule-discard" type="button" hidden>撤销目标修改</button>
+          <button class="primary" id="schedule-save" type="submit" disabled>保存月度目标</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="schedule-planner" id="schedule-planner" hidden>
+      <section class="card schedule-calendar" aria-labelledby="schedule-calendar-title">
+        <div class="schedule-section-head schedule-calendar-head">
+          <div>
+            <h2 id="schedule-calendar-title"><svg aria-hidden="true"><use href="#i-calendar"/></svg>排班日历</h2>
+            <p id="schedule-calendar-month"></p>
+          </div>
+          <div class="schedule-calendar-meta">
+            <p id="schedule-shift-count" class="schedule-calendar-count" aria-live="polite"></p>
+            <p id="schedule-calendar-action-hint" hidden></p>
+          </div>
+        </div>
+        <div class="schedule-shortcuts">
+          <a class="link" href="#schedule-chat-message"><svg aria-hidden="true"><use href="#i-chat"/></svg>排班助手</a>
+          <a class="link" href="#schedule-reconcile-title"><svg aria-hidden="true"><use href="/shore-icons.svg#list-checks"/></svg>当日对账</a>
+        </div>
+        <div class="notice schedule-calendar-notice" id="schedule-calendar-notice" hidden>
+          <p id="schedule-calendar-feedback" role="status" tabindex="-1"></p>
+          <button class="link" id="schedule-calendar-undo" type="button" hidden disabled><svg aria-hidden="true"><use href="#i-undo"/></svg>撤销删除</button>
+          <button class="link" id="schedule-calendar-reload" type="button" hidden>重新读取本月</button>
+        </div>
+        <div class="schedule-calendar-scroll" tabindex="0" role="region" aria-label="月度排班日历">
+          <div class="schedule-calendar-weekdays" aria-hidden="true">
+            <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span>
+          </div>
+          <div id="schedule-calendar" class="schedule-calendar-grid"></div>
+        </div>
+      </section>
+
+      <section class="card schedule-reconcile" id="schedule-reconcile" aria-labelledby="schedule-reconcile-title">
+        <div class="schedule-section-head schedule-reconcile-head">
+          <div>
+            <h2 id="schedule-reconcile-title" tabindex="-1"><svg aria-hidden="true"><use href="/shore-icons.svg#list-checks"/></svg>排班与实播对账</h2>
+            <p id="schedule-reconcile-summary"></p>
+          </div>
+          <div class="schedule-reconcile-picker">
+            <label class="field">
+              <span class="schedule-sr">对账日期</span>
+              <input id="schedule-reconcile-date" type="date" required>
+            </label>
+            <button class="soft" id="schedule-reconcile-today" type="button" hidden>今天</button>
+          </div>
+        </div>
+        <p class="notice" id="schedule-reconcile-status" role="status" hidden></p>
+        <div class="schedule-reconcile-error" id="schedule-reconcile-error-box" hidden>
+          <p class="notice error" id="schedule-reconcile-error" role="alert" tabindex="-1"></p>
+          <button class="link" id="schedule-reconcile-reload" type="button" hidden>重新读取本月</button>
+        </div>
+        <div class="schedule-reconcile-list" id="schedule-reconcile-list"></div>
+      </section>
+
+      <div class="schedule-side">
+      <section class="card schedule-agenda" aria-labelledby="schedule-agenda-title">
+        <div class="schedule-agenda-head">
+          <h2 id="schedule-agenda-title"></h2>
+          <a class="link" href="#schedule-reconcile-title">查看对账<svg aria-hidden="true"><use href="/shore-icons.svg#arrow-right"/></svg></a>
+        </div>
+        <div id="schedule-agenda-list" class="schedule-agenda-list"></div>
+      </section>
+      <aside class="card schedule-chat" aria-labelledby="schedule-chat-title">
+        <div class="schedule-chat-head">
+          <div class="schedule-chat-icon"><svg aria-hidden="true"><use href="/shore-icons.svg#sparkles"/></svg></div>
+          <h2 id="schedule-chat-title">排班助手</h2>
+        </div>
+        <div id="schedule-chat-log" class="schedule-chat-log" role="log" aria-label="排班对话" tabindex="0">
+          <p id="schedule-chat-empty" class="schedule-chat-intro">在日历上选一天，告诉我主播和时间，就能新增、调整或取消班次。</p>
+        </div>
+        <div id="schedule-chat-changes" class="schedule-chat-changes" hidden>
+          <div class="schedule-chat-changes-head">
+            <p id="schedule-chat-change-title"></p>
+            <button class="link" id="schedule-undo" type="button" hidden disabled><svg aria-hidden="true"><use href="#i-undo"/></svg><span>撤销本次排班</span></button>
+          </div>
+          <div id="schedule-changed-dates" class="schedule-changed-dates" aria-label="本次调整日期"></div>
+        </div>
+        <p id="schedule-chat-request" class="schedule-chat-request" role="status" hidden></p>
+        <div id="schedule-chat-error-box" class="schedule-chat-error" hidden>
+          <p class="notice error" id="schedule-chat-error" role="alert"></p>
+          <button class="link" id="schedule-chat-reload" type="button" hidden>重新读取本月</button>
+        </div>
+        <form id="schedule-chat-form" class="schedule-chat-form">
+          <div id="schedule-chat-selection" class="schedule-chat-selection" hidden>
+            <span id="schedule-chat-selection-label"></span>
+            <button class="icon-button" id="schedule-chat-clear-date" type="button" aria-label="清除所选日期"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <p id="schedule-chat-target-status" class="schedule-chat-target-status" hidden>未保存的月度目标尚未生效。</p>
+          <label class="schedule-sr" for="schedule-chat-message">排班指令</label>
+          <textarea id="schedule-chat-message" rows="3" maxlength="1200" placeholder="输入日期、主播和直播时段"></textarea>
+          <div class="schedule-chat-actions">
+            <button class="soft schedule-mic" id="schedule-mic" type="button" aria-pressed="false" aria-describedby="schedule-mic-status" disabled><svg aria-hidden="true"><use href="#i-mic"/></svg><span>语音</span></button>
+            <button class="primary" id="schedule-chat-send" type="submit" disabled><svg aria-hidden="true"><use href="#i-send"/></svg>发送</button>
+          </div>
+          <p id="schedule-mic-status" class="schedule-mic-status" role="status" hidden></p>
+        </form>
+      </aside>
+      </div>
+    </div>
+
+    <footer class="schedule-footer">
+      <span>直播工作台 · 开源版</span><span>实播仅读取飞书《直播数据登记》，排班保存在本机月度 Excel。</span>
+      <p id="schedule-workbook" class="schedule-workbook" hidden></p>
+    </footer>
+  </main>
+
+  <dialog id="schedule-shift-dialog" aria-labelledby="schedule-shift-title" aria-describedby="schedule-shift-details">
+    <div class="dialog-head"><h2 id="schedule-shift-title">班次详情</h2></div>
+    <div class="dialog-body">
+      <div class="schedule-session-head">
+        <p id="schedule-shift-details"></p>
+        <span id="schedule-shift-state" class="schedule-state"></span>
+      </div>
+      <div id="schedule-shift-metrics"></div>
+      <p id="schedule-shift-note" hidden></p>
+      <h3 class="schedule-actual-heading">实播记录</h3>
+      <div id="schedule-shift-actuals" class="schedule-actual-list"></div>
+      <p class="notice error" id="schedule-shift-error" role="alert" tabindex="-1" hidden></p>
+      <button class="link" id="schedule-shift-reload" type="button" hidden>重新读取本月</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="link" id="schedule-shift-reconcile" type="button">查看当日对账</button>
+      <button class="soft" id="schedule-shift-cancel" type="button" autofocus>取消</button>
+      <button class="primary schedule-delete-button" id="schedule-shift-delete" type="button">删除班次</button>
+    </div>
+  </dialog>
+
+  <noscript>请启用 JavaScript 后重新打开本地工作台。</noscript>
+</body>
+</html>

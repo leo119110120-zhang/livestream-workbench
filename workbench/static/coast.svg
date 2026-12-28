@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 164" fill="none">
+  <defs>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#eaf1f7"/><stop offset="1" stop-color="#cfdfe9"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0.8" y2="1">
+      <stop stop-color="#5f9ac0"/><stop offset="1" stop-color="#115a87"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#234b66" flood-opacity=".12"/>
+    </filter>
+    <clipPath id="photo"><rect x="75" y="48" width="115" height="80" rx="7"/></clipPath>
+  </defs>
+  <path d="M29 119a29 29 0 0 1 21-49A39 39 0 0 1 97 34c14-20 44-29 70-15a64 64 0 0 1 77 34c28 2 49 39 24 66" fill="#e4ecf1"/>
+  <path d="M12 123h276M40 132h40m139 1h40" stroke="#abc1d0" stroke-linecap="round" stroke-width="1.4"/>
+  <g stroke="#7698ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 47q6-2 10 5 2-7 8-9m0-11q4-1 7 3 0-3 5-5m186 47q6-2 10 3 2-6 8-7"/>
+    <path d="M247 27v12m-6-6h12M38 92v8m-4-4h8"/>
+  </g>
+  <g transform="rotate(8 170 80)" filter="url(#shadow)">
+    <rect x="116" y="17" width="111" height="108" rx="12" fill="#fbfdff" stroke="#95b2c5" stroke-width="1.5"/>
+    <rect x="130" y="31" width="16" height="6" rx="3" fill="#135e8d"/>
+    <rect x="151" y="32" width="38" height="4" rx="2" fill="#c1d2dd"/>
+    <path d="M143 97H213" stroke="#c1d2dd" stroke-width="2"/>
+    <path d="M196 84V54m12 30V44" stroke="#93b9d4" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-7 126 88)" filter="url(#shadow)">
+    <rect x="67" y="40" width="131" height="96" rx="13" fill="#fff" stroke="#83a7be" stroke-width="1.7"/>
+    <g clip-path="url(#photo)">
+      <path fill="url(#glass)" d="M75 48h115v80H75z"/>
+      <circle cx="150" cy="73" r="14" fill="#f8c777"/>
+      <path d="M74 89l24-12 22 13 14-6 15 6 24-13 20 7v27H74Z" fill="#82a7bf"/>
+      <path d="M71 96c18-2 42 4 62 0s33-2 60-1v35H71z" fill="url(#sea)"/>
+      <path d="M68 126q54-1 67-14c-18-2-31-2-36-5q-10-6-31-6" fill="#ffe0a4"/>
+      <path d="M72 100c39-1 9 10 64 11q11 2-21 13m36-24h16m-19 5h8m-4 10h8" stroke="#ebf6fe" stroke-width="2" stroke-linecap="round"/>
+      <path d="M94 66q5 0 8 4 3-5 8-5" stroke="#477797" stroke-linecap="round" stroke-width="2.4"/>
+    </g>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="208" cy="115" r="26" fill="#fff"/>
+    <circle cx="208" cy="115" r="22.5" fill="#08507d"/>
+    <path d="M208 124v-19m-8 8 8-8 8 8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

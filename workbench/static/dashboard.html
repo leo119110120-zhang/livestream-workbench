@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090710">
+  <title>直播看板 · 直播运营工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/seaside.css">
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/night-pages.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/shell.js" defer></script>
+  <script src="/motion.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+</head>
+<body class="page-dashboard">
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/today" aria-label="直播工作台 · 返回今日工作台">
+        <img src="/mark.svg" width="40" height="40" alt="">
+        <strong>直播工作台</strong><span>开源版</span>
+      </a>
+      <nav class="workbench-nav" aria-label="工作台功能">
+        <a href="/today"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#house"/></svg>今日工作台</a><a href="/dashboard" aria-current="page"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-column-big"/></svg>直播看板</a><a href="/"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#clipboard-pen-line"/></svg>直播登记</a><a href="/schedule"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#calendar-days"/></svg>直播排班</a><a href="/scripts"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#messages-square"/></svg>直播话术</a><a href="/graphics"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#image"/></svg>封面贴片</a><a href="/review"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#chart-spline"/></svg>直播复盘</a><a href="/knowledge"><svg aria-hidden="true" class="shore-icon"><use href="/shore-icons.svg#book-open"/></svg>业务知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap board">
+    <div class="page-heading">
+      <div class="page-title"><h1>直播看板</h1><span id="as-of"></span></div>
+      <div class="commands">
+        <button id="lead-sync" class="soft" disabled>
+          <svg aria-hidden="true"><use href="/shore-icons.svg#users-round"/></svg>关联飞书线索
+        </button>
+        <button id="live-sync" class="primary" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg>
+          刷新飞书实播
+        </button>
+      </div>
+    </div>
+    <div id="message" role="status" class="notice">正在读取本机实播数据…</div>
+    <div id="board-content" hidden>
+      <section class="barline board-filters" aria-label="筛选">
+        <div class="months">
+          <div id="recent" role="group" aria-label="最近月份"></div>
+          <select id="month" aria-label="选择月份"></select>
+        </div>
+        <div class="filters">
+          <select id="platform" aria-label="直播平台"></select>
+          <select id="host" aria-label="主播"></select>
+          <select id="account" aria-label="直播账号"></select>
+          <button id="reset" class="link">重置</button>
+        </div>
+      </section>
+      <p id="no-rows" class="panel" hidden></p>
+      <div id="data">
+        <section class="panel overview" aria-label="月度总览">
+          <div id="kpis"></div>
+          <div id="signals" aria-label="互动指标"></div>
+        </section>
+        <div class="board-insights">
+          <section class="panel trend" aria-labelledby="trend-title">
+            <div class="barline">
+              <h2 id="trend-title">每日趋势<span id="trend-unit"></span></h2>
+              <div class="segments" id="trend-modes" role="group" aria-label="每日趋势指标"></div>
+            </div>
+            <div id="trend-chart" role="group" aria-label="每日数据" aria-describedby="trend-hint"></div>
+            <div class="trend-detail">
+              <div class="trend-picker">
+                <button type="button" id="trend-prev" aria-label="上一个有记录的日期"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                <strong id="trend-date"></strong>
+                <button type="button" id="trend-next" aria-label="下一个有记录的日期"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              <div id="trend-values" aria-live="polite" aria-atomic="true"></div>
+              <button type="button" class="link" id="trend-open">查看明细<svg aria-hidden="true"><use href="/shore-icons.svg#arrow-right"/></svg></button>
+            </div>
+            <p id="trend-hint"></p>
+          </section>
+          <section class="panel lead-box" aria-label="直播来电">
+            <div class="barline"><h2>来电质量</h2><span id="lead-label"></span></div>
+            <div id="quality"></div>
+            <p id="lead-hint"></p>
+          </section>
+        </div>
+        <div id="charts"></div>
+        <section class="panel records" id="records">
+          <div class="barline">
+            <h2>逐场明细<span id="count"></span></h2>
+            <div class="filters">
+              <button class="link" id="clear-focus" hidden></button>
+              <select id="sort" aria-label="明细排序">
+                <option value="start">最新开播</option>
+                <option value="views">场观最高</option>
+                <option value="duration_seconds">时长最长</option>
+                <option value="gross">来电最多</option>
+                <option value="yes">有效最多</option>
+              </select>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>日期 / 开播</th><th>主播</th><th>平台 · 账号</th><th>时长</th><th>场观</th><th>最高在线</th><th>来电</th><th>已有效</th><th>待判</th><th>复盘</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <button class="link" id="show-more" hidden>展开全部场次</button>
+        </section>
+        <details class="method">
+          <summary>数据来源与计算方法</summary>
+          <p>实播来自飞书直播登记，和复盘页共用一份本机记录。按开播日期归月，场观逐场相加，同一位观众看了两场会计算两次。场均场观只计算已填场观的场次。开播时段按开始时间归组，整场时长与场观都计入该组。</p>
+          <p>关联公司线索后，只计已确认卡号、账号、主播和进电时间能唯一匹配到本场的来电。重复来电照计。单场未匹配用「—」表示。没有关联时只列直播登记表已有的线索数。两个来源不会相加。</p>
+          <p>有效只计线索表中标为「是」的记录，待判单独列出。每条有效线索默认计 1 分，可在本机设置关注地区。每千场观来电只用同时有场观和来电记录的场次计算。</p>
+        </details>
+      </div>
+    </div>
+  </main>
+  <dialog id="new-cards" aria-labelledby="new-title">
+    <h2 id="new-title">发现新的直播卡号</h2>
+    <p>请勾选属于你们直播间的卡号。未勾选的暂不计入。</p>
+    <div id="choices"></div>
+    <div class="commands"><button class="soft" id="cancel-cards">取消</button><button class="primary" id="confirm-cards">按所选卡号统计</button></div>
+  </dialog>
+</body>
+</html>
