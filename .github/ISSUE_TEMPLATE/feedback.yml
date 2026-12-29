@@ -1,0 +1,44 @@
+name: 试用反馈 · Tryout feedback
+description: 哪里用得顺，哪里卡住了？Tell us about one step.
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请用虚构例子，不要提交原始截图、个人信息、表格链接、配置或密钥。
+        This is public. Use fictional data only. Never include screenshots with real data, credentials or private links.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 使用方式 / Edition
+      options:
+        - 在线体验 / Browser demo
+        - Windows 免安装版 / Portable app
+        - 源码运行 / From source
+        - 还没启动 / Before setup
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 哪一步 / Step
+      options:
+        - 下载或启动 / Setup
+        - 今日工作台与排班 / Scheduling
+        - 话术、知识库或图片 / Scripts and images
+        - 截图登记与飞书 / Logging
+        - 复盘和主播带练 / Coaching
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: 你想做什么，实际发生了什么？ / What did you try and what happened?
+      placeholder: 比如，我想给下一班主播带一句话，希望导出的卡片上也显示练习日期。
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: 如果只能改一处，你希望先改哪里？ / What one change would help?

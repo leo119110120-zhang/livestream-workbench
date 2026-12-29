@@ -2,16 +2,34 @@
 
 [返回首页](../README.md)
 
+## 在 Windows 上启动
+
+**免安装包**　从 [v1.0.0 发行页](https://github.com/leo119110120-zhang/livestream-workbench/releases/tag/v1.0.0) 下载以 `windows-x64.zip` 结尾的附件。全部解压，进入 `Livestream-Workbench` 目录，双击 `Livestream-Workbench.exe`。保留启动窗口。压缩包自带 Python，另需浏览器。需要核对下载文件时，在下载目录运行以下命令，再对照发行页的 `SHA256SUMS.txt`。
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\Livestream-Workbench-v1.0.0-windows-x64.zip
+```
+
+**源码运行**　推荐 Windows 10 或 11、Python 3.12 和 Chrome 或 Edge。下载并解压源码或用 Git 克隆，在包含 `workbench` 的项目根目录里打开 PowerShell。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r workbench\requirements.txt
+.\.venv\Scripts\python.exe -m workbench
+```
+
+浏览器会打开「今日工作台」。默认地址为 <http://127.0.0.1:8876/today>，端口被占用时用启动窗口显示的地址。保留启动窗口，按 `Ctrl+C` 停止。源码版可用 `.\.venv\Scripts\python.exe -m unittest discover -s workbench/tests` 运行离线测试。
+
 ## 第一次使用
 
 1. 启动后点「直播登记 → 查看示例」。示例没有真实的场次编号，写入按钮不可用。
 2. 在「直播排班」设置月目标，选中日期后，在一段新对话中输入“主播甲上午9-13”即可在本机增加班次。这种简写无需调用模型，其他对话指令可能需要模型。排班按月写入数据目录中的 `schedule` 子目录。不要在工作台保存的同时用 Excel 改同一文件。
 3. 在「业务知识库」录入已核实的产品、服务范围和报价，检查生效日及截止日。话术中的金额使用阿拉伯数字和“元”，并注明适用条件。
-4. 若需要在线台账，先连接一张只放虚构数据的测试表。核对通过后再用于日常工作。
+4. 若需要在线台账，先按下面的说明在独立目录中连接测试表。
 
 ## 主播、目录与启动入口
 
-以下设置适用于当前 PowerShell 会话。重新启动工作台后生效。修改配置前，请先在旧启动窗口按 `Ctrl+C` 退出，以免复用原来的进程。
+以下设置适用于当前 PowerShell 会话。免安装版在解压后的程序目录打开 PowerShell，把最后一行换成 `.\Livestream-Workbench.exe`。重新启动工作台后生效。修改配置前，请先在旧启动窗口按 `Ctrl+C` 退出，以免复用原来的进程。
 
 ```powershell
 $env:LIVESTREAM_HOSTS = '主播甲,主播乙,主播丙,主播丁'
@@ -27,7 +45,7 @@ $env:LIVESTREAM_HOME = Join-Path $env:LOCALAPPDATA 'LivestreamWorkbench'
 | `WORKBENCH_ASSISTANT_PROVIDER` | 可选的受信任 Python 适配器，格式为 `模块名:类名`。在工作台进程内执行，只加载自己审查过的模块。 |
 | `WORKBENCH_GEMINI_MODEL` | 可选的配图模型名。未设置时使用本机 Antigravity CLI 的默认模型。 |
 
-如需桌面入口，在已完成依赖安装的项目根目录运行以下命令。
+源码版如需桌面入口，在已完成依赖安装的项目根目录运行以下命令。
 
 ```powershell
 .\.venv\Scripts\python.exe -m workbench.install --desktop --separate
@@ -36,6 +54,14 @@ $env:LIVESTREAM_HOME = Join-Path $env:LOCALAPPDATA 'LivestreamWorkbench'
 入口使用创建时的 Python 解释器和数据目录。保留虚拟环境。代码更新后重新运行安装命令。只想在终端启动时，可给 `python -m workbench` 加 `--no-browser`。
 
 ## 飞书登记表
+
+**请把测试与正式数据分开。** 工作台会记住首次连接的飞书知识库链接。同一链接下可切换子表，换知识库链接时需要新的数据目录。在旧窗口按 `Ctrl+C` 停止程序。要试用测试表，在新的 PowerShell 窗口先运行下面一行，再从同一窗口启动工作台。
+
+```powershell
+$env:LIVESTREAM_HOME = Join-Path $env:LOCALAPPDATA 'LivestreamWorkbench-Test'
+```
+
+只在这个目录连接虚构数据的测试表。测试结束后按 `Ctrl+C`，关闭该窗口。正式使用时从新窗口按上节配置另一个空目录，或使用尚未绑定过的默认目录。旧数据不会自动迁移。首次正式写入前请核对工作台显示的目标表。
 
 在自己有权管理的知识库中准备一张普通电子表格或多维表格。可把下面一行复制成表头，字段间为制表符。
 
@@ -63,7 +89,7 @@ $env:LIVESTREAM_HOME = Join-Path $env:LOCALAPPDATA 'LivestreamWorkbench'
 
 ## 模型与语音
 
-主助手使用本机可执行的 `codex`，配图可选 `agy`。使用前自行配置并登录相应工具，功能取决于本机版本、模型能力和账号权限。模型返回的草稿需要人工核对。语音排班可以使用支持本地中文识别的浏览器，或本机已缓存的 `faster-whisper` 小型模型。缺少语音依赖时可直接打字。
+主助手使用本机可执行的 `codex`，配图可选 `agy`。使用前自行配置并登录相应工具，功能取决于本机版本、模型能力和账号权限。模型返回的草稿需要人工核对。登记前请先遮挡敏感信息。对已登记场次发起关联复盘时，如果模型支持图片，工作台可能会将已保存的登记截图与逐字稿、补充截图一起传给所选模型。语音排班可以使用支持本地中文识别的浏览器，或本机已缓存的 `faster-whisper` 小型模型。缺少语音依赖时可直接打字。
 
 ## 打不开页面时
 

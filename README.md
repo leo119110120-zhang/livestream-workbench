@@ -1,54 +1,57 @@
 # 直播运营工作台
 
-把一场直播的排班、备稿、制图、数据登记和复盘放在一个本机网页里。面向同时管理多个主播的运营人员，话术和复盘以旅居、酒店咨询类直播为主要场景。
+简体中文 · [English](README.en.md)
 
-![今日工作台显示四个虚构班次、实播工时和逐场待办](docs/preview.png)
+**[在线试一场](https://leo119110120-zhang.github.io/livestream-workbench/)　·　[下载 Windows 免安装版](https://github.com/leo119110120-zhang/livestream-workbench/releases/download/v1.0.0/Livestream-Workbench-v1.0.0-windows-x64.zip)　·　[查看演示视频](https://github.com/leo119110120-zhang/livestream-workbench/releases/download/v1.0.0/Livestream-Workbench-demo.mp4)　·　[提反馈](https://github.com/leo119110120-zhang/livestream-workbench/issues/new?template=feedback.yml)**
 
-*图中班次、昵称和指标均为演示数据。首次启动时没有实播记录，也没有绑定任何飞书表格。*
+[![直播运营工作台。把“大家多互动一下”换成“住半个月，您更在意房间安静，还是做饭方便？”](docs/cover.png)](https://leo119110120-zhang.github.io/livestream-workbench/)
 
-## 先在本机试用
+我做旅居酒店直播运营。以前下播后，我把后台截图发到飞书群，让机器人填表。场观有了，主播第二天开播前还会遇到一个问题。
 
-推荐使用 Windows 10 或 11、Python 3.12 和 Chrome 或 Edge。下载仓库并解压，或用 Git 克隆。进入包含 `workbench` 的项目根目录，在 PowerShell 中运行以下命令。
+**复盘写着「加强互动」，下一句到底怎么说？**
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r workbench\requirements.txt
-.\.venv\Scripts\python.exe -m workbench
-```
+我用 Codex 把排班、备稿、制图、登记和复盘放进同一个本机工作台。复盘时，找到当时的原话，改成一句能说出口的话，再给主播一张下场能照着练的卡。
 
-浏览器会打开「今日工作台」。默认地址是 <http://127.0.0.1:8876/today>，端口被占用时请用启动窗口显示的地址。使用期间保留启动窗口，按 `Ctrl+C` 可停止服务。
+> **试一段虚构的带练**<br>
+> 主播问「如果要住半个月，您更在意房间安静，还是做饭方便？」说完停一下。<br>
+> 有人选「安静」，就接「我先关上窗，您听听屋里还剩多少声音。」<br>
+> 下一场回看这个片段，看看有没有人回答，主播有没有接住。
 
-**第一次体验无需登录。** 打开「直播登记」，点「查看示例」，核对开播时间和时长，看看下播时间如何自动计算。示例只在浏览器中绘制，不调用模型，也不会保存或写入飞书。按 `Ctrl+K` 可搜索其他页面。
+[读读我为什么做它](https://leo119110120-zhang.github.io/livestream-workbench/story/) · [查看今日工作台全图](docs/preview.png)
 
-## 一场直播怎么走
+![开源版实际操作录屏，使用虚构班次与示例数据](docs/walkthrough.gif)
 
-| 阶段 | 页面 | 能做什么 |
+## 怎么开始
+
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 用手机先试一下 | [在线体验](https://leo119110120-zhang.github.io/livestream-workbench/)用预设样例模拟登记、核对和带练。免登录，不上传资料，不调用 AI 或飞书。 |
+| 在电脑上用完整工作台 | [下载 Windows x64 压缩包](https://github.com/leo119110120-zhang/livestream-workbench/releases/download/v1.0.0/Livestream-Workbench-v1.0.0-windows-x64.zip)，全部解压，进入 `Livestream-Workbench` 文件夹，双击 `Livestream-Workbench.exe`。内含 Python，无需另装。[版本说明与校验值](https://github.com/leo119110120-zhang/livestream-workbench/releases/tag/v1.0.0) |
+| 从源码运行或改造 | [查看环境、启动命令与配置指南](docs/setup.md) · [构建 Windows 包](packaging/windows/README.md) |
+
+本机启动后会打开「今日工作台」。保留启动窗口，按 `Ctrl+C` 退出。第一次点 **直播登记 → 查看示例**，试着改开播时间，观察下播时间如何变化。示例不会保存。按 `Ctrl+K` 可搜索页面。
+
+## 从排班到复盘
+
+| 阶段 | 运营可以做什么 | 需要准备什么 |
 | --- | --- | --- |
-| 开播前 | 今日工作台、直播排班 | 核对班次和月度工时，保存本机 Excel，按场查看待办 |
-| 准备素材 | 业务知识库、直播话术、封面贴片 | 按生效日期维护资料和报价，生成开场、答疑和循环口播，管理图片版本 |
-| 下播后 | 直播登记 | 导入视频号、抖音或快手的单场截图，遮挡隐私，核对识别结果，查重后确认写入飞书 |
-| 复盘 | 直播复盘、直播看板 | 对照逐字稿、分时数据和可选的线索汇总，找出值得回听的片段，比较下一场的表现 |
+| 排班 | 看今天轮到谁、核对月工时、保存本机 Excel | 四个可替换的主播代号，手动排班无需模型 |
+| 备稿、制图 | 维护有效期和报价，起草开场与答疑，管理封面和贴片版本 | 自己核实的业务资料，生成内容需配置模型 |
+| 登记 | 遮挡截图隐私，核对视频号、抖音或快手数据，查重后手动确认写入 | 截图识别需模型，在线台账需自己的飞书表格 |
+| 复盘 | 对照逐字稿和视频号分时数据，回看关键片段，导出主播改进卡 | 可补充报表和逐字稿，AI 分析需模型 |
 
-## 按需连接
+主助手使用已登录的 Codex CLI，配图也可选择已配置的 Gemini 引擎。建议按配置说明在独立数据目录中连接飞书测试表。[配置说明](docs/setup.md) · [台账字段](workbench/fields.py) · [模型接口](workbench/assistant_provider.py)
 
-- **飞书** 用于在线台账。准备一张测试表，在「直播登记 → 飞书设置」填写自己的知识库链接和应用凭据，确认表头及时间单位。单场登记需手动点「确认写入飞书」。
-- **AI 助手** 默认调用本机已登录的 Codex CLI。截图识别、对话排班、话术生成和 AI 复盘需要可用的模型。配图也可以选用已配置的 Gemini 引擎。未配置模型时仍可试用示例、手动排班和维护知识库。
-- **团队配置** 默认提供四个虚构的主播代号，支持在本机通过环境变量替换。自带的知识库只提供填写提示，没有价格或客户资料。
+## 下一步想做什么
 
-[查看配置指南](docs/setup.md) · [字段定义](workbench/fields.py) · [模型接口](workbench/assistant_provider.py)
+- **三类话术库**。标出容易违规的表述，整理留人和引流的问法，拆解优秀直播中值得练习的片段。
+- **让复盘更懂现场节奏**。结合运营反馈和获授权、已脱敏的培训记录、回放逐字稿与课程，研究什么时候停顿、追问或示范。再用下一场的实际表现校正建议。
+- **主播专属入口**。按角色限制访问，让主播只看自己的班次、练习和学习资料。当前版本供单人本机使用。
 
-## 数据与隐私
+如果你也带主播，欢迎[留下一条试用反馈](https://github.com/leo119110120-zhang/livestream-workbench/issues/new?template=feedback.yml)。最有用的是「我在哪一步停住了，希望这里能做什么」。请用虚构例子，别贴真实截图、客户信息或密钥。想跟进更新，可以给仓库点个 Star。
 
-服务仅监听 `127.0.0.1`，面向单人本机使用。不要将端口转发到公网。Windows 上的数据默认保存在 `%LOCALAPPDATA%\LivestreamWorkbench`。飞书凭据由当前 Windows 账户保护，排班、已核对截图、话术和复盘等业务文件仍需自行管理访问权限。
+## 数据与许可
 
-调用模型时，所选素材可能发送至模型服务。调用飞书时，所选数据会与对应的表格交互。请先移除客户姓名、电话、聊天内容、二维码和其他不应共享的信息。提交 Issue 或贡献代码时请使用虚构样本，避免上传真实截图、导出文件或配置。
+服务仅监听 `127.0.0.1`，请勿转发到公网。Windows 默认数据目录为 `%LOCALAPPDATA%\LivestreamWorkbench`。飞书凭据受当前 Windows 账户保护，业务文件需要自己管理访问权限。调用外部模型或飞书时，相关内容会发送到对应服务。关联复盘可能再次发送已保存的登记截图，请在登记前脱敏。开源包不附带真实记录、账号或密钥。
 
-## 测试与许可
-
-在项目根目录运行离线单元测试。用例使用临时目录、合成数据和模拟服务。
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s workbench/tests
-```
-
-项目代码采用 [MIT 许可证](LICENSE)。[图标文件](workbench/static/shore-icons.svg) 保留 Lucide 和 Feather 的版权及许可说明。
+代码采用 [MIT 许可证](LICENSE)。[图标](workbench/static/shore-icons.svg) 保留 Lucide 和 Feather 许可说明。
