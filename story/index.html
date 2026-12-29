@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#161128">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>复盘写着「加强互动」，主播下一句怎么说？｜直播运营工作台</title>
+<meta name="description" content="从把下播截图发到飞书群，到用 Codex 做出开源的直播运营工作台。一位旅居酒店直播运营的复盘方法，附可直接试用的主播带练示例。">
+<link rel="canonical" href="https://leo119110120-zhang.github.io/livestream-workbench/story/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://leo119110120-zhang.github.io/livestream-workbench/story/">
+<meta property="og:title" content="复盘写着「加强互动」，主播下一句怎么说？">
+<meta property="og:description" content="我做旅居酒店直播运营，用 Codex 把下播截图和下一场要练的一句话接到了一起。">
+<meta property="og:image" content="https://leo119110120-zhang.github.io/livestream-workbench/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}
+body{color:#211f32;background:#faf9fe;font:18px/1.92 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#6233bd;text-decoration-thickness:1px;text-underline-offset:5px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ec9942;outline-offset:4px}
+a:hover,summary:hover{opacity:.79}
+nav,article,.hero,footer{width:min(calc(100% - 46px),734px);margin-inline:auto}
+header{background:radial-gradient(ellipse at 95% 0%,#452785,transparent 61%),linear-gradient(115deg,#100f20,#211739);color:#f8f6ff}
+nav,.row,.sign{display:flex;align-items:center;gap:12px}nav{padding:24px 0;font-size:16px;justify-content:space-between}
+nav a{color:#ebe6ff;text-decoration:none}.sign{font-weight:700;gap:9px}.sign svg{width:32px;height:32px}
+.hero{padding:50px 0 62px}.kicker{font-size:15px;letter-spacing:.1em;color:#cdb7fa}h1{font-size:clamp(26px,5.8vw,57px);line-height:1.37;letter-spacing:-.035em;margin:18px 0 22px}h1 span{color:#91eed9}
+.by{font-size:16px;color:#dbd4ec;max-width:34em}.hero a{color:#fff}.btn{display:inline-block;padding:10px 23px;color:white;background:#7143cc;text-decoration:none;border-radius:15px;font-size:16px;font-weight:600}.hero .btn{background:#ebdfff;color:#2c1555}.row{margin-top:27px;flex-wrap:wrap;gap:18px 24px;font-size:16px}
+article{padding:43px 0 14px}
+article p{margin:0 0 23px}h2{margin:43px 0 16px;font-size:1.55em;line-height:1.43;letter-spacing:-.02em}
+aside{background:#efe9fc;padding:25px 28px;border-radius:22px;margin:27px 0 32px}
+small,figcaption,footer{font-size:14px;color:#716882}
+aside small{color:#60418a;font-weight:600}
+aside p{font-weight:600;font-size:1.25em;line-height:1.6;margin:10px 0 22px}
+details{background:#fff;border-radius:13px;padding:12px 18px;margin-top:10px}
+summary{cursor:pointer;color:#59309f;font-weight:600}
+details div{margin-top:9px}figure{margin:34px 0 20px}figure img{display:block;width:100%;height:auto;border-radius:18px;background:#19162e}figcaption{margin-top:10px;text-align:center}
+.template{margin:13px 0 16px;border-block:1px solid #e2ddec;padding:16px 0;list-style:none}
+.template li{display:grid;grid-template-columns:5em 1fr;gap:16px;padding:6px 0}
+.template b{color:#6233bd}
+footer{border-top:1px solid #e2ddec;margin-top:42px;padding-block:24px 52px}
+@media(max-width:580px){body{font-size:16px;line-height:1.85}nav,.row,.by,.btn{font-size:14px}nav{padding:16px 0}.sign svg{width:26px;height:26px}.hero{padding:30px 0 36px}.kicker{font-size:13px}h1{font-size:7.1vw}.row{gap:17px}.btn{padding:10px 18px}article{padding-top:29px}aside{padding:17px}details{padding:11px 14px}h2{font-size:1.36em}.template li{display:block}.template b{display:block}small,figcaption,footer{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<nav><a href="https://leo119110120-zhang.github.io/livestream-workbench/" class="sign"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#9761f3"/><path d="M12 22v4m6-12v20m6-16v12m6-18v24m6-16v8" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>直播运营工作台</a><a href="https://github.com/leo119110120-zhang/livestream-workbench">GitHub ↗</a></nav>
+<div class="hero">
+<div class="kicker">开发手记　/　旅居酒店直播运营</div>
+<h1>复盘写着「加强互动」<br><span>主播下一句怎么说？</span></h1>
+<p class="by">我从一张下播截图开始，用 Codex 给自己做了个工作台。后来我最想留下的，是主播开播前能练的一句话。</p>
+<div class="row"><a class="btn" href="https://leo119110120-zhang.github.io/livestream-workbench/">在线试一场 →</a><a href="#practice">先看带练示例 ↓</a></div>
+</div>
+</header>
+<article>
+<p>我做旅居酒店直播运营。以前一场直播结束，我会把后台截图发进飞书群，让机器人识别数字，填进飞书表格。</p>
+<p>这套办法解决了抄数字的问题。可如果我要和主播聊一聊，今天介绍房间那段为什么没人接话，表里的「评论次数」就不够用了。</p>
+<p>我得回到那一分钟，听听主播到底说了什么。</p>
+<h2 id="practice">把「多互动」改成一道能回答的题</h2>
+<p>举个虚构的例子。下午 2 点 42 分，主播转动镜头，说了句「家人们，这个房间特别好，大家多互动一下。」</p>
+<p>如果我是准备住半个月的客人，可能正想知道晚上吵不吵，能不能自己做饭。主播没问到这些，我也就继续往下看了。</p>
+<p>下次镜头转进房间，我想让主播试试这句。你可以点开下面两种回答，看看怎么接。</p>
+<aside>
+<small>14:42　·　练习问完以后先等一等</small>
+<p>如果要住半个月，您更在意房间安静，还是做饭方便？</p>
+<details open><summary>观众说「安静」</summary><div>「我先关上窗，您听听屋里还剩多少声音。」<br>真关一次窗。让观众听几秒，别急着把话填满。</div></details>
+<details><summary>观众说「做饭」</summary><div>「您平时想热个饭，还是想自己炒菜？」<br>等对方说清需求，再按核实过的房型规定回答。没确认能不能开火，先记下来查。</div></details>
+</aside>
+<p>要是没人回答呢？我会先让主播演示关窗。新进来的人看到一个动作，也有机会跟上这段对话。</p>
+<h2>第二天，怎么知道这句有没有用？</h2>
+<p>我想把练习写得小一点。哪怕明天换了主播，看一眼也知道镜头该往哪儿转，什么时候该停。</p>
+<ul class="template">
+<li><b>在哪儿练</b><span>第一次带大家看房间，走到窗边时。</span></li>
+<li><b>只改一处</b><span>用一个具体的二选一问题替换「多互动一下」。</span></li>
+<li><b>下场回看</b><span>问完有没有给观众时间？有人回答后，主播做了什么？</span></li>
+</ul>
+<p>两场的流量和观众可能完全不同，评论多了也不能直接归功于一句话。先回听这几秒，确认主播和观众有没有真的聊起来，再决定要不要保留。</p>
+<h2>我把这几步放进了同一个工作台</h2>
+<p>开播前看排班、查资料、准备话术和封面。下播后核对截图，查重，确认后再写入自己的飞书表。复盘时对照逐字稿和分时数据，挑一句值得练的原话，导出给主播看的改进卡。</p>
+<figure><img src="../walkthrough.gif" width="960" height="720" loading="lazy" alt="工作台实际操作演示，依次展示今日待办、示例登记、原话带练和改进卡"><figcaption>开源版界面实录，班次、人物和复盘内容均为虚构示例。</figcaption></figure>
+<p>我把这个版本开源了。你可以先在手机上走一遍模拟流程，不用登录，也不用交出一张真实截图。Windows 完整版在自己电脑上运行，模型和飞书需要单独配置。</p>
+<h2>我想听听另外十位同行的做法</h2>
+<p>如果你也做直播，试完只要告诉我一件事就好。<strong>从下播到下一场开播，哪一步你还得切回别的工具？</strong> 写个虚构例子就行，公开反馈里请别放真实姓名、客户对话、后台截图或密钥。</p>
+<div class="row"><a class="btn" href="https://leo119110120-zhang.github.io/livestream-workbench/">试试互动演示 →</a><a href="https://github.com/leo119110120-zhang/livestream-workbench/issues/new?template=feedback.yml">留下反馈</a><a href="https://github.com/leo119110120-zhang/livestream-workbench/releases/latest">Windows 版</a></div>
+</article>
+<footer>直播运营工作台　·　<a href="https://github.com/leo119110120-zhang/livestream-workbench">项目源码</a>　/　<a href="https://github.com/leo119110120-zhang/livestream-workbench/blob/main/README.en.md">English</a>　/　MIT</footer>
+</body>
+</html>

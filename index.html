@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f1f">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>下播以后 · 直播运营工作台互动演示</title>
+<meta name="description" content="用一场虚构直播，体验截图登记、查重、逐字稿复盘和主播改进卡。无需安装、无需登录。">
+<link rel="canonical" href="https://leo119110120-zhang.github.io/livestream-workbench/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="下播以后，下一场怎么讲？ · 直播工作台互动演示">
+<meta property="og:description" content="用一分钟，从一张直播截图走到一张主播改进卡。无需安装或登录。">
+<meta property="og:url" content="https://leo119110120-zhang.github.io/livestream-workbench/">
+<meta property="og:image" content="https://leo119110120-zhang.github.io/livestream-workbench/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="下播以后，下一场怎么讲？">
+<meta name="twitter:description" content="从截图登记到主播改进卡，在线试试直播运营工作台。">
+<meta name="twitter:image" content="https://leo119110120-zhang.github.io/livestream-workbench/social.png">
+<style>
+:root{color-scheme:dark;--ink:#fbfaff;--sub:#c0bcd2;--line:#ffffff23;--iris:#ceafff;--mint:#8feece;--gold:#ffdb9d}
+*{box-sizing:border-box}
+body{margin:0;background:#100e1d;color:var(--ink);font:15px/1.65 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+body:before,body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+body:before{background:radial-gradient(ellipse at 86% -16%,#654f9f74,transparent 55%),radial-gradient(ellipse at 0% 102%,#5c3c944a,transparent 57%),linear-gradient(140deg,#0d0d19,#17152c 55%,#0d0d1a)}
+body:after{background:radial-gradient(circle,#ddd1ff1f .9px,transparent 1px) 0 0/29px 29px}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{padding:0;border:none;background:none}
+a,button,.row,.brand,.action,.label{display:inline-flex;align-items:center;gap:9px}
+button,a{transition:background-color .18s,transform .2s,box-shadow .18s}
+button:active,a:active{transform:scale(.965)}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #d9bbff;outline-offset:3px}
+h1,h2,h3,p,ol,blockquote{padding:0;margin:0}
+h1:focus{outline:none}
+svg{display:block;flex:none}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.i{width:1.18em;height:1.18em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+header{border-bottom:1px solid #ffffff14;background:#09081b40}
+.bar,main,footer{width:min(1080px,91%);margin:auto}
+.bar,footer,.row{display:flex;justify-content:space-between;align-items:center}
+.bar{min-height:78px}
+.brand{font-weight:650;font-size:19px;letter-spacing:.02em}
+.logo{filter:drop-shadow(0 3px 12px #a168ff5e)}
+.tag,.label{font-size:12px;letter-spacing:.04em;font-weight:500}
+.tag{padding:2px 10px;border-radius:20px;color:#e0c9ff;background:#9769f224;border:1px solid #c8aaff42}
+.action{gap:20px;font-size:14px;color:#e3ddf4}
+.subtle:hover{color:#fff;text-shadow:0 0 14px #b887ff}
+.outline,.primary,.ghost{border:1px solid var(--line);padding:10px 18px;border-radius:28px;justify-content:center;background:#ffffff09}
+.outline{padding:7px 16px}
+.ghost:hover,.outline:hover{background:#ffffff19}
+.hero{margin:clamp(25px,5vh,55px) 0 28px;gap:24px}
+h1{font-size:clamp(27px,3vw,39px);line-height:1.35;letter-spacing:.01em;font-weight:620}
+.hero p{font-size:15px;color:var(--sub);margin-top:10px}
+.steps{list-style:none;display:flex;justify-content:space-between;width:min(45%,421px);position:relative}
+.steps:before{content:"";position:absolute;top:16px;height:1px;left:8%;right:8%;background:linear-gradient(to right,#c8abf9 var(--pct),#ffffff2f var(--pct));z-index:-1}
+.steps button{display:flex;flex-direction:column;font-size:13px;gap:5px;color:#b3aecb;width:68px}
+.steps span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#28243d;border:1px solid #635b7b;font-size:14px}
+.steps .active{color:#fff;font-weight:600}
+.active span{background:linear-gradient(150deg,#ae88ff,#623ec6);border-color:#d2baff;box-shadow:0 0 22px #a687fa6b}
+.steps .done span{color:#abffdf;border-color:#76dabe70;background:#223840}
+.done:hover{color:#fff}
+.stage{display:grid;grid-template-columns:1.03fr 1fr;gap:20px;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:.1;transform:translateY(6px)}}
+.panel{border-radius:26px;background:linear-gradient(125deg,#ffffff13,#ffffff06),#1d1930ba;border:1px solid var(--line);box-shadow:inset 0 1px #ffffff09,0 20px 50px #08051830;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:17px;min-width:0}
+.label{font-size:14px;letter-spacing:.01em}
+.label .i{color:var(--iris)}
+.caption{font-size:12px;color:var(--sub)}
+.capture{position:relative;background:#f9faff;color:#171b37;border-radius:17px;padding:24px 26px 18px;overflow:hidden;box-shadow:0 10px 32px #0b0d2526;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.capture .sub{color:#636781;font-size:13px}
+.capture .row strong{font-size:17px}
+.ended{border-radius:7px;font-size:12px;color:#535e88;padding:2px 9px;background:#e9ecf7}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:13px 15px}
+.stats b{display:block;line-height:1.25;font-size:26px;font-weight:620}
+.graph{border-top:1px solid #d8dded;padding-top:12px}
+.graph svg{width:100%;height:74px;margin-top:4px}
+.axis{font-size:11px;color:#6e7489}
+.scan:after{content:'';position:absolute;top:-35%;inset-inline:0;height:34%;background:linear-gradient(transparent,#9176f957);box-shadow:0 2px 0 #8056f3;animation:sweep .95s ease-in-out forwards}
+@keyframes sweep{to{top:105%}}
+.label.mint,.mint{color:var(--mint)}
+.label.mint .i{color:inherit}
+.eyebrow{font-size:13px;color:var(--iris);font-weight:550;letter-spacing:.06em}
+h2{font-size:24px;font-weight:600;line-height:1.4;margin:6px 0 8px}
+.copy{color:var(--sub);font-size:14px;line-height:1.75}
+.info{border:1px solid #ffffff1d;background:#110f222e;padding:8px 18px;border-radius:16px}
+.info .row{padding:10px 0;color:var(--sub);font-size:14px}
+.info b{font-weight:520;color:#faf9ff}
+.info .row+.row{border-top:1px solid #ffffff12}
+.actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.primary{background:linear-gradient(120deg,#aa7dfb22,#7446d9 56%,#6e49c2),#9a6feb;box-shadow:inset 0 1px 3px #ffffff4a,0 3px 22px #8f57ee30;border-color:#dabbff9c;width:100%;font-size:16px;font-weight:600;padding:12px 18px;text-shadow:0 1px 2px #21054f50;min-height:51px}
+.primary:hover{box-shadow:inset 0 1px 4px #fff7,0 0 26px #935ae96b;filter:brightness(1.08)}
+.actions .caption{text-align:center}
+footer{margin:22px auto 32px;gap:20px;font-size:13px;color:var(--sub)}
+footer .row{justify-content:flex-start}
+.story{margin-left:auto;color:var(--iris);flex:none}
+@media(max-width:830px){footer{flex-wrap:wrap}footer .row{width:100%}.story{margin-left:0}}
+footer button{flex:none;padding:7px 12px;border-radius:20px}
+footer button:hover{background:#ffffff12}
+.note{font-size:14px;border-radius:13px;background:#ffc77812;color:var(--gold);padding:11px 14px}
+.ok{background:#66e5ba14;color:var(--mint)}
+.choices{display:flex;gap:10px;margin-top:8px}
+.choices button{flex:1;justify-content:center;text-align:center;padding:8px 5px;border-radius:13px;border:1px solid var(--line);background:#140f255c;font-size:18px;min-height:44px}
+.choices button:hover{background:#ffffff12}
+.choices [aria-pressed=true]{background:#964fff32;border-color:#c69aff;box-shadow:inset 0 0 16px #c399ff20}
+.source{display:grid;gap:12px}
+.passage{display:block;border:1px solid var(--line);border-radius:17px;background:#14132456;padding:19px;text-align:left}
+.passage:hover{background:#ffffff0a}
+.passage[aria-pressed=true]{background:linear-gradient(115deg,#a774ee27,#945bff14);border-color:#bb96fb}
+.passage b{color:var(--iris);font-size:14px;font-weight:500}
+.passage p{margin-top:9px;font-size:17px}
+.lesson{display:flex;flex-direction:column;gap:14px;animation:rise .25s ease-out}
+.lesson h3{color:var(--iris);font-size:14px;font-weight:560;margin-bottom:4px}
+.lesson p{font-size:15px}
+.lesson blockquote{font-size:17px;line-height:1.75}
+.lesson .highlight{background:linear-gradient(115deg,#a774ee30,#945bff17);padding:16px 19px;border-radius:15px}
+.paper{background:linear-gradient(137deg,#f6efff,#fafaff);color:#211b36;border-radius:18px;padding:23px;flex:1}
+.paper h2{font-size:22px}
+.paper .eyebrow,.paper h3{color:#6a3cc1}
+.paper p{font-size:15px}
+.paper .lesson{margin-top:14px;border-top:1px solid #d7cde7;padding-top:13px}
+.paper .muted{font-size:12px;color:#645e74}
+.ghost{width:100%;font-size:15px}
+button.slim{font-size:13px;color:var(--iris);align-self:center;padding:5px}
+button.slim:hover{text-decoration:underline}
+#status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:940px){
+  .hero{display:block;margin:27px 0 22px}.hero p{margin:7px 0 18px}.steps{width:100%}
+  .panel{padding:20px;gap:14px}.capture{padding:19px}
+}
+@media(max-width:735px){
+  .bar,main,footer{width:min(92%,540px)}.bar{min-height:63px}.brand{font-size:16px;gap:6px}.brand .logo{width:29px}
+  .tag{font-size:11px;padding:1px 6px}.action{font-size:13px;gap:11px}.action .subtle{display:none}.outline{padding:6px 11px}
+  .hero{margin-top:22px;margin-bottom:15px}.hero p{font-size:13px;margin-top:5px}.stage{display:flex;flex-direction:column;gap:12px}
+  .panel{padding:16px;gap:11px;border-radius:20px}.capture{padding:15px 18px;gap:11px}
+  .stats{display:flex;gap:6px;justify-content:space-between}.stats b{font-size:21px}.capture .sub{font-size:12px}
+  .capture .row strong{font-size:15px}.graph svg{height:48px}.graph{padding-top:7px}
+  .info{padding:5px 13px}.info .row{padding:7px 0;font-size:13px}
+  .primary{font-size:15px;min-height:45px;padding:10px 16px}
+  .actions{gap:7px}.label{font-size:13px}.caption{font-size:11.5px}
+  h2{font-size:21px}.copy,.note{font-size:13px}
+  .eyebrow{font-size:12px}.steps button{font-size:12px;gap:4px}
+  .steps span{width:29px;height:29px}.steps:before{top:14px}
+  footer{font-size:12px;gap:8px;margin:14px auto 24px}footer button{padding:7px 2px}
+  .passage{padding:14px}.passage p{font-size:15px;margin-top:6px}
+  .lesson blockquote{font-size:16px}.lesson p{font-size:14px}
+  .paper{padding:17px}.paper h2{font-size:20px}
+}
+@media(max-width:735px){
+  .panel:has(#scan-btn) .info{display:none}
+  .panel:has(#scan-btn) .eyebrow{display:none}
+  .hero p{margin-bottom:12px}
+  .hero{margin-top:16px}
+  h1{font-size:clamp(21px,6.4vw,27px)}
+}
+@media(max-width:380px){.stats b{font-size:18px}.stats .sub{font-size:11px}.panel{padding:13px}.capture .row strong{font-size:14px}.capture{padding:14px}.brand .tag{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="icon-download"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol viewBox="0 0 24 24" id="icon-arrow"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="icon-code"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol viewBox="0 0 24 24" id="icon-shield"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5zm-4 10 3 3 5-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="icon-reset"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="icon-scan"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5M2 12h20"/></symbol>
+<symbol viewBox="0 0 24 24" id="icon-check"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="icon-wave"><path d="M3 9v6m5-11v16m4-12v8m5-14v20m4-13v6"/></symbol>
+</svg>
+<header>
+<div class="bar">
+<div class="brand">
+<svg class="logo" width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="iris" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b28cff"/><stop offset="1" stop-color="#572fba"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#iris)"/><path d="M12 22v4m6-12v20m6-16v12m6-18v24m6-16v8" stroke="white" stroke-linecap="round" stroke-width="3.2"/></svg>
+直播工作台 <span class="tag">互动演示</span>
+</div>
+<div class="action">
+<a class="subtle" href="https://github.com/leo119110120-zhang/livestream-workbench" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#icon-code"/></svg> GitHub 源码</a>
+<a class="outline" href="https://github.com/leo119110120-zhang/livestream-workbench/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#icon-download"/></svg> Windows 版</a>
+</div>
+</div>
+</header>
+<main>
+<noscript>互动演示需要在浏览器中启用 JavaScript。</noscript>
+<div class="hero row">
+<div><h1 tabindex="-1" id="title">下播以后</h1><p id="intro"></p></div>
+<ol class="steps" id="steps" aria-label="演示进度"></ol>
+</div>
+<div id="stage"></div>
+<div id="status" aria-live="polite"></div>
+</main>
+<footer>
+<p class="row"><svg class="i" aria-hidden="true"><use href="#icon-shield"/></svg>仅用本页内存，刷新即重置。不调用 AI 或飞书。</p>
+<a class="story" href="https://leo119110120-zhang.github.io/livestream-workbench/story/" target="_blank" rel="noopener noreferrer">为什么做这个工作台 ↗</a>
+<button id="reset"><svg class="i" aria-hidden="true"><use href="#icon-reset"/></svg>重新体验</button>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icon = name => '<svg class="i" aria-hidden="true"><use href="#icon-'+name+'"/></svg>';
+const repo = 'https://github.com/leo119110120-zhang/livestream-workbench';
+const headings = [
+  ['截图登记','下播了，先记下这一场','用一分钟，从一张数据截图走到一张主播改进卡。'],
+  ['核对数据','有个数字，得再看一眼','对照截图校正场观，再看看这场直播有没有重复登记。'],
+  ['原话带练','“加强互动”，下一句怎么说？','选一段模拟逐字稿，试着换个说法。'],
+  ['改进卡','下一场，先练好这一句','把刚刚选的片段做成改进卡，留给主播开播前看。']
+];
+const lessons = [
+  {time:'14:42',title:'留住新观众',quote:'家人们，这个房间特别好，大家多互动一下。',gap:'“特别好”没说具体好在哪儿，观众也不知道该回什么。给出两个选项，让大家容易接话。',say:'如果要住半个月，您更在意房间安静，还是做饭方便？',bridge:'我先关上窗，您听听屋里还剩多少声音。',task:'展示房间时问一道二选一的问题，停两秒，再演示一个细节。',observe:'回看下一分钟，有没有观众说出具体的住宿需求？'},
+  {time:'15:08',title:'接住停车提问',quote:'停车方便吗？这个放心，肯定没问题。我们再看看餐厅。',gap:'观众问到停车，还不知道停在哪儿。先讲能看见的事实，收费和余位留待核实。',say:'您是打算自己开车来吗？我先给您看一下地图上标的停车场入口。',bridge:'具体怎么收费、当天有没有空位，还得按入住日期确认。',task:'回答停车问题时先展示入口，再说明哪些信息需要按日期核实。',observe:'回听问答，主播有没有把已知安排和待确认条件说清楚？'}
+];
+let step=0, chosen=0, views=1288, saved=false, timer;
+const fmt=n=>n.toLocaleString('en-US');
+const line=(name,value)=>'<div class="row"><span>'+name+'</span><b>'+value+'</b></div>';
+const next=(id,text,symbol='arrow')=>'<button class="primary" id="'+id+'">'+text+icon(symbol)+'</button>';
+function capture(){
+  return `<section class="panel">
+    <div class="row"><b class="label">${icon('scan')}示例截图</b><span class="caption">2025 年 1 月 6 日</span></div>
+    <div class="capture" id="picture">
+      <div><div class="row"><strong>示例直播间 · 主播甲</strong><span class="ended">已下播</span></div>
+      <div class="sub">14:00 开播　·　实播 2 小时</div></div>
+      <div class="stats">${[['累计观看','1,286'],['在线峰值','96'],['新增关注','24'],['评论次数','158']].map(d=>'<div><div class="sub">'+d[0]+'</div><b>'+d[1]+'</b></div>').join('')}</div>
+      <div class="graph"><div class="sub">在线人数趋势</div>
+      <svg viewBox="0 0 400 82" preserveAspectRatio="none" role="img" aria-label="演示在线曲线，最高在线 96 人">
+        <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7751f6" stop-opacity=".32"/><stop offset="1" stop-color="#7751f6" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 15H400M0 45H400M0 75H400" stroke="#d8dbe9" stroke-dasharray="4 3"/>
+        <path d="M0 76 14 68 22 69 33 54 45 58 57 43 64 42 72 48 83 37 96 57 111 49 120 52 130 40 140 31 152 34 166 19 179 25 194 15 205 28 216 25 228 34 241 26 255 6 261 17 270 25 280 25 291 38 302 31 312 44 329 37 350 60 360 55 380 66 391 65 400 75V82H0" stroke="#7050e0" stroke-width="2.6" stroke-linejoin="round" fill="url(#area)"/>
+        <circle cx="255" cy="6" r="4.5" fill="#7a4ff3" stroke="white" stroke-width="1.6"/>
+      </svg>
+      <div class="row axis"><span>14:00</span><span>14:30</span><span>15:00</span><span>15:30</span><span>16:00</span></div></div>
+    </div></section>`;
+}
+function entry(){
+  return capture()+`<section class="panel">
+    <div><div class="eyebrow">01　/　直播登记</div><h2>读一张下播截图</h2>
+    <p class="copy">试着从虚构截图中提取数据，自动算出下播时间。</p></div>
+    <div class="info">${line('直播平台','视频号')+line('主播','主播甲')+line('开播时间','14:00')+line('下播时间','识别时长后计算')}</div>
+    <div class="actions">${next('scan-btn','模拟识别截图','scan')}<p class="caption">使用内置示例，无需上传或登录</p></div>
+  </section>`;
+}
+function verify(){
+  return capture()+`<section class="panel">
+    <div><div class="eyebrow">02　/　人工核对</div><h2>确认累计观看人数</h2>
+    <p class="copy">示例中，最后一位数字识别得不太清楚。</p></div>
+    <div class="info">${line('开播 ＋ 时长','14:00 ＋ 2 小时')+line('推算下播时间','16:00')}</div>
+    <div><b class="label">场观 · 请选择截图里的数字</b>
+    <div class="choices">${[1288,1286,1268].map(n=>'<button data-views="'+n+'" aria-pressed="'+(views===n)+'">'+fmt(n)+'</button>').join('')}</div></div>
+    <p id="hint" class="note" role="status"></p>
+    <div class="actions">${next('save','模拟查重并登记')}<p class="caption">仅在当前页面演示，不会写入飞书</p></div>
+  </section>`;
+}
+function showHint(attempt=false){
+  const ok=views===1286;
+  $('hint').className=ok?'note ok':'note';
+  $('hint').textContent=ok?'和截图一致，可以查重了。':attempt?'再看一眼截图，累计观看的末两位是 86。':'当前为 '+fmt(views)+' 人，请对照截图选出正确场观。';
+  document.querySelectorAll('[data-views]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.views===views));
+}
+function receipt(){
+  const pane=$('stage').querySelector('.panel:last-child');
+  pane.innerHTML=`<div><div class="label mint">${icon('check')}模拟登记完成</div><h2>本场已记入演示台账</h2>
+    <p class="copy">按直播账号、日期和开播时间核对，未发现重复记录。</p></div>
+    <div class="info">${line('主播甲','14:00 – 16:00')+line('场观',fmt(views)+' 人')+line('记录数','1 条')}</div>
+    <p class="note ok" role="status" id="repeat-note">试试再登记一次，看看查重如何生效。</p>
+    <div class="actions">${next('coach','看原话带练')}<button id="repeat" class="slim">模拟重复登记</button></div>`;
+  $('coach').focus({preventScroll:true});
+  $('repeat').onclick=()=>{$('repeat-note').textContent='已拦截重复登记。相同场次已存在，记录仍为 1 条。';};
+  $('coach').onclick=()=>go(2);
+  $('status').textContent='模拟登记完成，共 1 条。';
+}
+function compare(){
+  return `<section class="panel"><div class="row"><b class="label">${icon('wave')}示例逐字稿</b><span class="caption">主播甲 · 场观 ${fmt(views)}</span></div>
+    <div class="source">${lessons.map((l,i)=>`<button class="passage" data-lesson="${i}" aria-pressed="${i===chosen}"><div class="row"><b>${l.time}　${l.title}</b>${icon('arrow')}</div><p>“${l.quote}”</p></button>`).join('')}</div>
+    <p class="caption">这里的原话和建议均为预设示例。正式版可导入自己的逐字稿。</p></section>
+    <section class="panel">
+      <div class="eyebrow">03　/　示范说法</div>
+      <div id="rewrite" aria-live="polite"></div>
+      <div class="actions">${next('card','生成这段的改进卡')}</div>
+    </section>`;
+}
+function rewrite(){
+  const l=lessons[chosen];
+  $('rewrite').innerHTML=`<div class="lesson"><div><h3>哪里没接上</h3><p>${l.gap}</p></div>
+    <div class="highlight"><h3>换我来播</h3><blockquote>“${l.say}”</blockquote></div>
+    <div><h3>接回主线</h3><p>“${l.bridge}”</p></div></div>`;
+  document.querySelectorAll('[data-lesson]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lesson===chosen));
+}
+function card(){
+  const l=lessons[chosen];
+  return `<section class="panel"><div class="row"><span class="label">${icon('wave')}主播改进卡</span><span class="caption">虚构示例</span></div>
+    <div class="paper"><div class="eyebrow">主播甲　 /　 ${l.time}</div><h2>${l.title}</h2><div class="lesson">
+    <div><h3>原话</h3><p>${l.quote}</p></div>
+    <div><h3>换我来播</h3><p>${l.say}</p></div>
+    <div><h3>接回主线</h3><p>${l.bridge}</p></div>
+    </div></div></section>
+    <section class="panel"><div><div class="eyebrow">04　/　下场验证</div><h2>只改一个动作</h2></div>
+    <div class="lesson"><div class="highlight"><h3>开播时练什么</h3><p>${l.task}</p></div><div><h3>下播后看什么</h3><p>${l.observe}</p></div></div>
+    <div class="actions">${next('download','下载示例改进卡 PNG','download')}
+    <a class="ghost" href="${repo}" target="_blank" rel="noopener noreferrer">${icon('code')}查看 GitHub 项目</a>
+    <a class="caption" style="justify-content:center" href="${repo}/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer">告诉我们你的体验 ↗</a>
+    </div></section>`;
+}
+function download(){
+  const l=lessons[chosen],c=document.createElement('canvas');
+  c.width=960;c.height=1260;
+  const g=c.getContext('2d'),gradient=g.createLinearGradient(0,0,960,1260);
+  gradient.addColorStop(0,'#32265c');gradient.addColorStop(1,'#11101f');
+  g.fillStyle=gradient;g.fillRect(0,0,960,1260);
+  let y=92;
+  const write=(s,px,color,weight=500)=>{
+    g.font=weight+' '+px+'px "Microsoft YaHei", "PingFang SC", sans-serif';g.fillStyle=color;
+    let row='';
+    for(const char of s){
+      if(g.measureText(row+char).width>814){g.fillText(row,68,y);y+=px*1.6;row='';}
+      row+=char;
+    }
+    g.fillText(row,68,y);y+=px*1.6;
+  };
+  write('直播工作台   /   主播改进卡        '+l.time+'   ·   主播甲',28,'#ceafff');y+=32;
+  write(l.title,56,'#fff',650);y+=7;
+  for(const [name,body] of [['主播原话',l.quote],['换我来播',l.say],['接回主线',l.bridge],['开播时练什么',l.task],['下播后看什么',l.observe]]){
+    write(name,26,'#abf5d7',600);write(body,34,'#f9f6ff');y+=25;
+  }
+  y=1198;write('互动演示   ·   全部为虚构数据',24,'#c1bdd7');
+  c.toBlob(blob=>{
+    if(!blob){$('download').textContent='未能生成，请重试';return;}
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.download='示例改进卡-'+l.title+'.png';a.href=url;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    $('status').textContent='已请求浏览器下载改进卡。';
+  },'image/png');
+}
+function go(index,initial=false){
+  clearTimeout(timer);step=index;
+  if(!index){chosen=0;views=1288;saved=false;}
+  $('title').textContent=headings[step][1];$('intro').textContent=headings[step][2];
+  $('steps').style.setProperty('--pct',(100*step/3)+'%');
+  $('steps').innerHTML=headings.map(([name],i)=>`<li><button data-step="${i}" class="${i===step?'active':i<step?'done':''}" ${i===step?'aria-current="step"':''} ${i>=step?'disabled':''}><span>${i<step?icon('check'):i+1}</span>${name}</button></li>`).join('');
+  document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>go(+b.dataset.step));
+  $('stage').innerHTML='<div class="stage">'+[entry,verify,compare,card][step]()+'</div>';
+  if(step===0){
+    $('scan-btn').onclick=()=>{
+      $('scan-btn').disabled=true;$('scan-btn').textContent='正在模拟识别…';$('picture').classList.add('scan');
+      timer=setTimeout(()=>go(1),matchMedia('(prefers-reduced-motion: reduce)').matches?80:950);
+    };
+  }else if(step===1){
+    if(saved){receipt();}else{
+      showHint();
+      document.querySelectorAll('[data-views]').forEach(b=>b.onclick=()=>{views=+b.dataset.views;showHint(true);});
+      $('save').onclick=()=>{if(views!==1286){showHint(true);return;}saved=true;receipt();};
+    }
+  }else if(step===2){
+    rewrite();
+    document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{chosen=+b.dataset.lesson;rewrite();});
+    $('card').onclick=()=>go(3);
+  }else{$('download').onclick=download;}
+  if(!initial){$('title').focus({preventScroll:true});window.scrollTo(0,0);}
+}
+$('reset').onclick=()=>go(0);
+go(0,true);
+</script>
+</body>
+</html>
